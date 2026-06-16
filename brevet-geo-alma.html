@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révision Géographie · Brevet – Alma</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@300;500;700&display=swap');
+
+  :root {
+    --terre: #5C4A2A;
+    --ble: #D4A843;
+    --ciel: #C8DFF0;
+    --industrie: #8B5B7A;
+    --foret: #4A7C59;
+    --fond: #F7F4EE;
+    --blanc: #FFFFFF;
+    --gris: #6B6560;
+    --correct: #4A7C59;
+    --erreur: #C0392B;
+    --neutre: #E8E2D9;
+    --agri: #C8A84B;
+    --indus: #7B5EA7;
+    --service: #3A7CA5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    background: var(--fond);
+    color: var(--terre);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--terre);
+    color: var(--ble);
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  header h1 { font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 1.3rem; }
+  header p { font-size: 0.85rem; color: #C8B88A; }
+  .score-badge {
+    background: var(--ble); color: var(--terre);
+    font-family: 'Lexend', sans-serif; font-weight: 700;
+    font-size: 0.95rem; padding: 0.4rem 1rem; border-radius: 2rem;
+  }
+
+  /* TAB NAV */
+  .tab-nav {
+    display: flex; background: #EDE8DF;
+    border-bottom: 2px solid #D4C9B5;
+  }
+  .tab-btn {
+    flex: 1; padding: 1rem 0.5rem;
+    font-family: 'Lexend', sans-serif; font-size: 0.9rem; font-weight: 500;
+    border: none; background: transparent; cursor: pointer;
+    color: var(--gris); border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { color: var(--terre); border-bottom-color: var(--ble); background: #F7F4EE; }
+  .tab-btn:hover:not(.active) { background: #E8E2D9; }
+
+  /* THEME NAV */
+  nav.themes {
+    display: flex; gap: 0.6rem; padding: 1rem 1.5rem;
+    background: #F0EBE1; flex-wrap: wrap;
+    border-bottom: 1px solid #D4C9B5;
+  }
+  nav.themes button {
+    font-family: 'Lexend', sans-serif; font-size: 0.8rem; font-weight: 500;
+    padding: 0.4rem 1rem; border: 2px solid transparent;
+    border-radius: 2rem; cursor: pointer;
+    background: var(--blanc); color: var(--gris); transition: all 0.2s;
+  }
+  nav.themes button.active { background: var(--terre); color: var(--ble); border-color: var(--terre); }
+  nav.themes button:hover:not(.active) { border-color: var(--terre); color: var(--terre); }
+
+  main { max-width: 820px; margin: 1.5rem auto; padding: 0 1.2rem 4rem; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Lexend', sans-serif; font-size: 1rem; font-weight: 700;
+    color: var(--terre); margin-bottom: 1.2rem; padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--ble);
+  }
+
+  /* PROGRESS */
+  .progress-label { font-size: 0.8rem; color: var(--gris); margin-bottom: 0.3rem; font-family: 'Lexend', sans-serif; }
+  .progress-bar-wrap { background: var(--neutre); border-radius: 1rem; height: 7px; margin-bottom: 1.5rem; overflow: hidden; }
+  .progress-bar { background: linear-gradient(90deg, var(--ble), #E8A030); height: 100%; border-radius: 1rem; transition: width 0.4s ease; }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--blanc); border-radius: 1rem; padding: 1.8rem;
+    margin-bottom: 1.2rem; box-shadow: 0 2px 10px rgba(92,74,42,0.08);
+    border-left: 5px solid var(--ble); transition: border-color 0.3s;
+  }
+  .question-card.correct { border-left-color: var(--correct); }
+  .question-card.incorrect { border-left-color: var(--erreur); }
+  .q-label {
+    font-family: 'Lexend', sans-serif; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--gris); margin-bottom: 0.6rem;
+  }
+  .q-text { font-size: 1.1rem; line-height: 1.7; color: var(--terre); margin-bottom: 1.2rem; }
+  .q-text strong { font-weight: 700; color: #3A2A10; }
+  .options { display: flex; flex-direction: column; gap: 0.6rem; }
+  .option-btn {
+    font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 1rem;
+    text-align: left; padding: 0.8rem 1.1rem;
+    border: 2px solid var(--neutre); border-radius: 0.6rem;
+    background: var(--fond); color: var(--terre); cursor: pointer;
+    transition: all 0.18s; line-height: 1.5;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--ble); background: #FDF8EE; }
+  .option-btn.selected-correct { background: #EAF5EE; border-color: var(--correct); color: #2C5C3A; font-weight: 700; }
+  .option-btn.selected-incorrect { background: #FDECEA; border-color: var(--erreur); color: var(--erreur); font-weight: 700; }
+  .option-btn.reveal-correct { background: #EAF5EE; border-color: var(--correct); color: #2C5C3A; }
+  .option-btn:disabled { cursor: default; }
+  .feedback {
+    margin-top: 1rem; padding: 0.9rem 1.1rem; border-radius: 0.6rem;
+    font-size: 0.95rem; line-height: 1.6; display: none;
+  }
+  .feedback.correct { background: #EAF5EE; color: #2C5C3A; display: block; }
+  .feedback.incorrect { background: #FDECEA; color: #8B2020; display: block; }
+
+  /* LEXIQUE */
+  .lexique-grid { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+  .lex-card { background: var(--blanc); border-radius: 0.8rem; overflow: hidden; box-shadow: 0 2px 8px rgba(92,74,42,0.07); cursor: pointer; }
+  .lex-term {
+    background: var(--industrie); color: var(--blanc);
+    font-family: 'Lexend', sans-serif; font-weight: 600; font-size: 0.95rem;
+    padding: 0.8rem 1.1rem; display: flex; justify-content: space-between; align-items: center;
+  }
+  .lex-toggle { font-size: 1.2rem; transition: transform 0.2s; }
+  .lex-def { padding: 0.9rem 1.1rem; font-size: 0.9rem; line-height: 1.6; color: var(--terre); display: none; border-top: 2px solid #E8E2D9; }
+  .lex-def.open { display: block; }
+  .lex-toggle.open { transform: rotate(45deg); }
+
+  /* ============================================================
+     CARTE INTERACTIVE
+     ============================================================ */
+  .map-page { display: none; }
+  .map-page.active { display: block; }
+
+  .map-theme-nav {
+    display: flex; gap: 0.6rem; margin-bottom: 1.2rem; flex-wrap: wrap;
+  }
+  .map-theme-btn {
+    font-family: 'Lexend', sans-serif; font-size: 0.85rem; font-weight: 600;
+    padding: 0.5rem 1.2rem; border: 2px solid transparent;
+    border-radius: 2rem; cursor: pointer; transition: all 0.2s;
+  }
+  .map-theme-btn.agri { background: #FDF3DC; color: #8B6914; border-color: #D4A843; }
+  .map-theme-btn.agri.active { background: #D4A843; color: #fff; }
+  .map-theme-btn.indus { background: #F2EBF8; color: #6A3E8A; border-color: #8B5B7A; }
+  .map-theme-btn.indus.active { background: #8B5B7A; color: #fff; }
+  .map-theme-btn.service { background: #E8F4FB; color: #1A5C80; border-color: #3A7CA5; }
+  .map-theme-btn.service.active { background: #3A7CA5; color: #fff; }
+
+  .map-layout { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; align-items: start; }
+  @media (max-width: 700px) { .map-layout { grid-template-columns: 1fr; } }
+
+  .map-wrap {
+    background: #D6EAF8; border-radius: 1rem; padding: 0.5rem;
+    border: 2px solid #A9CCE3; position: relative;
+  }
+  .map-wrap svg { width: 100%; height: auto; display: block; }
+
+  .map-zone {
+    cursor: pointer; stroke: #fff; stroke-width: 1.5;
+    transition: opacity 0.2s, stroke-width 0.2s;
+    opacity: 0.85;
+  }
+  .map-zone:hover { opacity: 1; stroke-width: 2.5; }
+  .map-zone.highlighted { stroke: #222; stroke-width: 3; opacity: 1; }
+  .map-zone.correct-ans { stroke: #2C5C3A; stroke-width: 3; }
+  .map-zone.wrong-ans { stroke: #C0392B; stroke-width: 3; }
+
+  .map-label { pointer-events: none; font-size: 9px; font-family: 'Lexend', sans-serif; font-weight: 600; fill: rgba(0,0,0,0.65); text-anchor: middle; }
+
+  .map-panel {
+    background: var(--blanc); border-radius: 1rem; padding: 1.4rem;
+    box-shadow: 0 2px 10px rgba(92,74,42,0.08); min-height: 300px;
+  }
+  .map-panel h3 { font-family: 'Lexend', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--gris); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .map-question { font-size: 1rem; line-height: 1.6; color: var(--terre); margin-bottom: 1rem; min-height: 60px; }
+  .map-choices { display: flex; flex-direction: column; gap: 0.5rem; }
+  .map-choice {
+    font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 0.9rem;
+    padding: 0.7rem 1rem; border: 2px solid var(--neutre); border-radius: 0.5rem;
+    background: var(--fond); color: var(--terre); cursor: pointer; transition: all 0.18s; text-align: left;
+  }
+  .map-choice:hover:not(:disabled) { border-color: var(--ble); background: #FDF8EE; }
+  .map-choice.correct { background: #EAF5EE; border-color: var(--correct); color: #2C5C3A; font-weight: 700; }
+  .map-choice.incorrect { background: #FDECEA; border-color: var(--erreur); color: var(--erreur); font-weight: 700; }
+  .map-choice.reveal { background: #EAF5EE; border-color: var(--correct); color: #2C5C3A; }
+  .map-choice:disabled { cursor: default; }
+  .map-feedback { margin-top: 0.8rem; font-size: 0.88rem; line-height: 1.5; padding: 0.7rem 0.9rem; border-radius: 0.5rem; display: none; }
+  .map-feedback.correct { background: #EAF5EE; color: #2C5C3A; display: block; }
+  .map-feedback.incorrect { background: #FDECEA; color: #8B2020; display: block; }
+  .map-next-btn {
+    margin-top: 1rem; width: 100%;
+    font-family: 'Lexend', sans-serif; font-size: 0.9rem; font-weight: 600;
+    padding: 0.7rem; background: var(--terre); color: var(--ble);
+    border: none; border-radius: 0.5rem; cursor: pointer; display: none;
+    transition: background 0.2s;
+  }
+  .map-next-btn:hover { background: #7A6240; }
+  .map-score-display {
+    font-family: 'Lexend', sans-serif; font-size: 0.85rem; color: var(--gris);
+    margin-bottom: 1rem; text-align: right;
+  }
+
+  .map-legend { margin-top: 1rem; padding: 0.8rem 1rem; background: #F7F4EE; border-radius: 0.6rem; }
+  .map-legend h4 { font-family: 'Lexend', sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--gris); margin-bottom: 0.6rem; letter-spacing: 0.08em; }
+  .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: var(--terre); margin-bottom: 0.3rem; }
+  .legend-swatch { width: 16px; height: 16px; border-radius: 3px; flex-shrink: 0; }
+
+  .map-intro {
+    text-align: center; padding: 2rem 1rem; color: var(--gris);
+    font-size: 0.95rem; line-height: 1.6;
+  }
+  .map-intro .arrow { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+
+  @media (max-width: 600px) {
+    header { padding: 1rem; }
+    main { padding: 0 0.8rem 3rem; margin: 1rem auto; }
+    .question-card { padding: 1.3rem 1rem; }
+    .q-text { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Révision Géographie · Brevet</h1>
+    <p>Espaces productifs français et mondialisation</p>
+  </div>
+  <div class="score-badge" id="scoreBadge">Score : 0 / 0</div>
+</header>
+
+<!-- TAB NAVIGATION -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('quiz', this)">📝 Quiz</button>
+  <button class="tab-btn" onclick="switchTab('carte', this)">🗺️ Carte interactive</button>
+  <button class="tab-btn" onclick="switchTab('lexique', this)">📖 Lexique</button>
+</div>
+
+<!-- ============================================================
+     TAB: QUIZ
+     ============================================================ -->
+<div id="tab-quiz">
+  <nav class="themes">
+    <button class="active" onclick="setTheme('all', event)">Tout réviser</button>
+    <button onclick="setTheme('agricole', event)">🌾 Agriculture</button>
+    <button onclick="setTheme('industriel', event)">🏭 Industrie</button>
+    <button onclick="setTheme('services', event)">🎡 Services</button>
+  </nav>
+  <main id="main-quiz"></main>
+</div>
+
+<!-- ============================================================
+     TAB: CARTE
+     ============================================================ -->
+<div id="tab-carte" style="display:none;">
+  <main>
+    <div class="section-title">🗺️ Carte interactive – Identifie les zones économiques</div>
+
+    <div class="map-theme-nav">
+      <button class="map-theme-btn agri active" onclick="setMapTheme('agri', this)">🌾 Agriculture</button>
+      <button class="map-theme-btn indus" onclick="setMapTheme('indus', this)">🏭 Industrie</button>
+      <button class="map-theme-btn service" onclick="setMapTheme('service', this)">🎡 Services</button>
+    </div>
+
+    <div class="map-layout">
+      <!-- SVG MAP -->
+      <div class="map-wrap">
+        <svg id="franceSvg" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+          <!-- Zones macro France – approximations géographiques intentionnelles pour la pédagogie -->
+
+          <!-- NORD (Hauts-de-France) -->
+          <polygon id="zone-nord" class="map-zone" data-zone="nord"
+            points="155,10 230,10 250,30 240,60 200,70 170,65 145,45"
+            fill="#CCC" onclick="zoneClick('nord')"/>
+          <text class="map-label" x="197" y="42">NORD</text>
+
+          <!-- ÎLE-DE-FRANCE -->
+          <polygon id="zone-idf" class="map-zone" data-zone="idf"
+            points="185,70 215,65 230,80 225,105 200,112 178,100 175,82"
+            fill="#CCC" onclick="zoneClick('idf')"/>
+          <text class="map-label" x="203" y="92">IDF</text>
+
+          <!-- NORMANDIE -->
+          <polygon id="zone-normandie" class="map-zone" data-zone="normandie"
+            points="100,45 155,10 175,65 170,85 140,90 110,75"
+            fill="#CCC" onclick="zoneClick('normandie')"/>
+          <text class="map-label" x="138" y="62">NORMANDIE</text>
+
+          <!-- BRETAGNE -->
+          <polygon id="zone-bretagne" class="map-zone" data-zone="bretagne"
+            points="30,80 100,45 110,75 100,105 70,120 30,110"
+            fill="#CCC" onclick="zoneClick('bretagne')"/>
+          <text class="map-label" x="68" y="88">BRETAGNE</text>
+
+          <!-- GRAND EST (Alsace-Lorraine-Champagne) -->
+          <polygon id="zone-grandest" class="map-zone" data-zone="grandest"
+            points="230,10 310,20 320,55 300,90 255,95 240,60 250,30"
+            fill="#CCC" onclick="zoneClick('grandest')"/>
+          <text class="map-label" x="278" y="58">GRAND EST</text>
+
+          <!-- BASSIN PARISIEN ÉLARGI (Centre) -->
+          <polygon id="zone-centre" class="map-zone" data-zone="centre"
+            points="140,90 175,82 178,100 225,105 230,140 210,165 175,170 145,155 125,130 128,105"
+            fill="#CCC" onclick="zoneClick('centre')"/>
+          <text class="map-label" x="178" y="135">BASSIN PARISIEN</text>
+
+          <!-- PAYS DE LA LOIRE -->
+          <polygon id="zone-loire" class="map-zone" data-zone="loire"
+            points="70,120 100,105 128,105 125,130 110,165 80,175 50,155 45,130"
+            fill="#CCC" onclick="zoneClick('loire')"/>
+          <text class="map-label" x="87" y="145">PAYS LOIRE</text>
+
+          <!-- BOURGOGNE-FRANCHE-COMTÉ -->
+          <polygon id="zone-bourgogne" class="map-zone" data-zone="bourgogne"
+            points="230,95 300,90 310,130 295,165 255,170 230,155 230,140"
+            fill="#CCC" onclick="zoneClick('bourgogne')"/>
+          <text class="map-label" x="268" y="133">BOURGOGNE</text>
+
+          <!-- MASSIF CENTRAL -->
+          <polygon id="zone-massifcentral" class="map-zone" data-zone="massifcentral"
+            points="145,155 175,170 210,165 225,200 215,235 190,250 160,245 140,215 138,185"
+            fill="#CCC" onclick="zoneClick('massifcentral')"/>
+          <text class="map-label" x="180" y="208">MASSIF CENTRAL</text>
+
+          <!-- NOUVELLE-AQUITAINE (façade atlantique) -->
+          <polygon id="zone-aquitaine" class="map-zone" data-zone="aquitaine"
+            points="50,155 80,175 110,165 125,200 120,245 100,270 65,275 35,250 30,210 40,175"
+            fill="#CCC" onclick="zoneClick('aquitaine')"/>
+          <text class="map-label" x="77" y="225">NOUVELLE-AQUITAINE</text>
+
+          <!-- AUVERGNE-RHÔNE-ALPES -->
+          <polygon id="zone-aura" class="map-zone" data-zone="aura"
+            points="225,165 255,170 295,165 315,195 310,240 280,265 255,260 225,235 215,235 225,200"
+            fill="#CCC" onclick="zoneClick('aura')"/>
+          <text class="map-label" x="265" y="218">AURA / LYON</text>
+
+          <!-- OCCITANIE -->
+          <polygon id="zone-occitanie" class="map-zone" data-zone="occitanie"
+            points="100,270 120,245 140,215 160,245 190,250 215,235 225,235 255,260 250,290 220,310 175,315 140,310 110,295"
+            fill="#CCC" onclick="zoneClick('occitanie')"/>
+          <text class="map-label" x="178" y="283">OCCITANIE</text>
+
+          <!-- ALPES -->
+          <polygon id="zone-alpes" class="map-zone" data-zone="alpes"
+            points="280,265 310,240 340,255 350,285 335,310 300,315 255,290 255,260"
+            fill="#CCC" onclick="zoneClick('alpes')"/>
+          <text class="map-label" x="308" y="285">ALPES</text>
+
+          <!-- PACA / CÔTE D'AZUR -->
+          <polygon id="zone-paca" class="map-zone" data-zone="paca"
+            points="220,310 250,290 300,315 335,310 350,330 320,350 270,355 235,340"
+            fill="#CCC" onclick="zoneClick('paca')"/>
+          <text class="map-label" x="283" y="332">PACA</text>
+
+          <!-- PYRÉNÉES -->
+          <polygon id="zone-pyrenees" class="map-zone" data-zone="pyrenees"
+            points="65,275 100,270 110,295 140,310 130,335 95,340 60,320 55,295"
+            fill="#CCC" onclick="zoneClick('pyrenees')"/>
+          <text class="map-label" x="95" y="310">PYRÉNÉES</text>
+
+          <!-- LITTORAL MÉDITERRANÉEN (entre PACA et Occitanie) -->
+          <polygon id="zone-littoralmed" class="map-zone" data-zone="littoralmed"
+            points="175,315 220,310 235,340 210,355 175,350 150,335"
+            fill="#CCC" onclick="zoneClick('littoralmed')"/>
+          <text class="map-label" x="192" y="337">LITT. MED.</text>
+
+          <!-- LITTORAL ATLANTIQUE NORD (Manche) -->
+          <polygon id="zone-littoralatlantique" class="map-zone" data-zone="littoralatlantique"
+            points="30,110 70,120 45,130 35,155 15,145 10,120"
+            fill="#CCC" onclick="zoneClick('littoralatlantique')"/>
+          <text class="map-label" x="35" y="130">LITT. ATL.</text>
+
+          <!-- Corse (petite île) -->
+          <ellipse id="zone-corse" class="map-zone" data-zone="corse"
+            cx="355" cy="370" rx="22" ry="32"
+            fill="#CCC" onclick="zoneClick('corse')"/>
+          <text class="map-label" x="355" y="373">CORSE</text>
+
+          <!-- Compass -->
+          <text x="15" y="25" font-size="11" fill="#666" font-family="Lexend">N↑</text>
+        </svg>
+
+        <!-- Légende couleurs active -->
+        <div class="map-legend" id="mapLegend"></div>
+      </div>
+
+      <!-- PANEL QUESTION -->
+      <div class="map-panel">
+        <div class="map-score-display" id="mapScoreDisplay">Score : 0 / 0</div>
+        <h3>Question</h3>
+        <div class="map-question" id="mapQuestion">
+          <div class="map-intro">
+            <span class="arrow">👆</span>
+            Clique sur une zone de la carte pour commencer !
+          </div>
+        </div>
+        <div class="map-choices" id="mapChoices"></div>
+        <div class="map-feedback" id="mapFeedback"></div>
+        <button class="map-next-btn" id="mapNextBtn" onclick="nextMapQuestion()">Zone suivante →</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============================================================
+     TAB: LEXIQUE
+     ============================================================ -->
+<div id="tab-lexique" style="display:none;">
+  <main>
+    <div class="section-title">📖 Lexique à maîtriser</div>
+    <p style="color:var(--gris);font-size:0.88rem;margin-bottom:1.2rem;font-style:italic;">Clique sur un terme pour voir la définition. Formule-la dans ta tête avant !</p>
+    <div class="lexique-grid" id="lexiqueGrid"></div>
+  </main>
+</div>
+
+<script>
+// ============================================================
+// DONNÉES QUIZ
+// ============================================================
+const lexique = [
+  { term: "Déconcentration industrielle", def: "Transfert d'activités industrielles de la région parisienne vers les autres régions de France." },
+  { term: "Désindustrialisation", def: "Disparition progressive des activités industrielles d'un pays ou d'une région, remplacées par des activités de services." },
+  { term: "Facteur de localisation", def: "Un élément qui explique pourquoi une activité économique s'installe et se développe dans un lieu précis." },
+  { term: "Hautes technologies (high-tech)", def: "Activités spécialisées dans l'innovation, la recherche et le développement. Ex : pharmaceutique, informatique, aéronautique." },
+  { term: "Firme Transnationale (FTN)", def: "Entreprise dont les activités se déploient dans au moins cinq pays différents. Ex : Sanofi Pasteur, Airbus." },
+  { term: "Investissements directs à l'étranger (IDE)", def: "Argent investi par une entreprise pour créer ou acquérir une autre entreprise ou une usine dans un pays étranger." },
+  { term: "Politique publique d'aménagement", def: "Ensemble de mesures prises par l'État et ses collectivités pour organiser et développer un territoire de manière cohérente." },
+  { term: "Reconversion industrielle", def: "Processus de transformation des activités d'un territoire industriel en crise pour permettre son redéveloppement." },
+  { term: "Friche industrielle", def: "Espace laissé à l'abandon à la suite de l'arrêt de l'activité industrielle qui s'y trouvait." },
+  { term: "Zone industrialo-portuaire (ZIP)", def: "Zone aménagée autour d'un port pour accueillir des industries liées au commerce maritime mondial. Ex : Le Havre, Dunkerque, Marseille, Saint-Nazaire." },
+  { term: "Métropolisation", def: "Concentration des fonctions de commandement, des richesses et de la population dans les grandes métropoles." },
+  { term: "Emplois métropolitains supérieurs", def: "Emplois hautement qualifiés concentrés dans les grandes villes : banques, assurances, sièges de FTN, recherche. Paris en concentre 2 millions." },
+  { term: "Tertiarisation", def: "Transformation de l'économie vers les activités de services (environ 80% des actifs en France), au détriment de l'agriculture (2%) et de l'industrie (20%)." },
+];
+
+const questions = [
+  // AGRICOLE
+  { theme:"agricole", text:"Quel type d'agriculture domine dans le <strong>Bassin parisien</strong> (Beauce, Picardie, Normandie) ?",
+    options:["Agriculture peu intégrée au marché mondial","Agriculture exportatrice avec élevage intensif et cultures spécialisées","Polyculture et élevage extensif","Agriculture urbaine convertie en bio"],
+    correct:1, explanation:"Le Bassin parisien est le grenier de la France : grandes cultures céréalières très mécanisées, exportées vers les marchés mondiaux." },
+  { theme:"agricole", text:"Les zones de montagne (<strong>Massif Central, Alpes, Pyrénées</strong>) sont caractérisées par quel type d'agriculture ?",
+    options:["Agriculture exportatrice intensive","Polyculture, élevage extensif et production fromagère, peu intégrés au marché mondial","Grandes cultures céréalières","Agriculture 100% biologique"],
+    correct:1, explanation:"Les massifs montagneux sont des zones peu intégrées à la mondialisation : élevage extensif, fromages (Comté, Cantal, Roquefort), polyculture. Trop contraignants pour l'agriculture intensive." },
+  { theme:"agricole", text:"La <strong>Bretagne</strong> est connue pour quel type de production agricole ?",
+    options:["Viticulture et céréales","Élevage intensif (porcs, volailles) et légumes","Cultures maraîchères biologiques","Canne à sucre"],
+    correct:1, explanation:"La Bretagne est le premier pôle d'élevage intensif français (porcs, volailles, bovins lait). Agriculture exportatrice très intégrée au marché mondial." },
+  { theme:"agricole", text:"Combien de DOM-TOM apparaissent sur la carte agricole française ?",
+    options:["3","4","5","6"],
+    correct:2, explanation:"Les 5 DOM-TOM : Guadeloupe, Martinique, Guyane, La Réunion et Mayotte. Ils apparaissent dans les encadrés de la carte avec des productions tropicales spécifiques (canne à sucre, banane...)." },
+  { theme:"agricole", text:"Que représentent les <strong>flèches « pôle import-export »</strong> sur la carte agricole ?",
+    options:["Des zones de production biologique","Des ports ou zones d'où partent les exportations agricoles françaises","Des zones d'élevage intensif","Des parcs naturels agricoles"],
+    correct:1, explanation:"Les pôles import-export sont les grands ports (Le Havre, Marseille, Bordeaux) et plateformes logistiques qui assurent la connexion de l'agriculture française aux marchés mondiaux." },
+
+  // INDUSTRIEL
+  { theme:"industriel", text:"Où se situe le site Sanofi Pasteur de <strong>Marcy-l'Étoile</strong> ?",
+    options:["Près de Paris, en Île-de-France","Près de Lyon, en région Auvergne-Rhône-Alpes","Près de Strasbourg, en Alsace","Près de Toulouse, en Occitanie"],
+    correct:1, explanation:"Marcy-l'Étoile est dans la métropole lyonnaise, en Auvergne-Rhône-Alpes. Fondé en 1917 par Marcel Mérieux, c'est l'un des plus grands sites de production de vaccins au monde." },
+  { theme:"industriel", text:"Qu'est-ce que <strong>l'arc des hautes technologies</strong> ?",
+    options:["Une autoroute reliant Paris à Lyon","Un ensemble d'espaces industriels dynamiques sur les façades atlantique et méditerranéenne, de Nantes à Nice","La zone industrielle autour de Paris","Un réseau de ports au nord de la France"],
+    correct:1, explanation:"L'arc des hautes technologies suit les façades atlantique et méditerranéenne : Nantes/St-Nazaire, Bordeaux, Toulouse (aéronautique/Airbus), Montpellier, Nice. C'est la France dynamique des industries modernes." },
+  { theme:"industriel", text:"Les villes de <strong>Lille, Valenciennes, Metz, Nancy</strong> représentent quoi sur la carte industrielle ?",
+    options:["L'arc des hautes technologies","Les métropoles attractives","Les anciennes régions industrielles en reconversion","Les zones industrialo-portuaires"],
+    correct:2, explanation:"Le Nord et l'Est abritaient les industries lourdes (charbon, acier, textile) aujourd'hui en reconversion après la désindustrialisation. Ex : PSA à Douvrain partiellement délocalisé en Slovaquie, 1000 emplois perdus." },
+  { theme:"industriel", text:"Pourquoi Sanofi Pasteur est-il une <strong>FTN</strong> ?",
+    options:["Car il vend dans plus de 5 pays","Car il a des usines et laboratoires implantés dans au moins 5 pays différents","Car il est coté en bourse","Car il emploie plus de 3500 personnes"],
+    correct:1, explanation:"Une FTN implante ses activités (production, R&D) dans au moins 5 pays. Sanofi est présent au Canada, USA, Mexique, Argentine, Chine, Inde, Thaïlande — bien au-delà du seuil minimum." },
+  { theme:"industriel", text:"Qu'est-ce qu'une <strong>Zone Industrialo-Portuaire (ZIP)</strong> ?",
+    options:["Une zone franche réservée aux exportations","Un port aménagé pour accueillir des industries liées au commerce maritime mondial","Un quartier d'affaires près d'un aéroport","Une zone de stockage agricole"],
+    correct:1, explanation:"Les ZIP sont des ports reconvertis pour recevoir les conteneurs du monde entier. Le Havre, Dunkerque, Marseille et Saint-Nazaire en sont les exemples français. C'est une politique publique d'aménagement." },
+  { theme:"industriel", text:"Quels sont les <strong>nouveaux facteurs de localisation</strong> industrielle ?",
+    options:["Proximité des matières premières et main-d'œuvre abondante","Proximité des technopôles, cadre de vie attractif, intégration aux circuits d'échanges mondiaux","Présence de gisements de charbon","Grandes surfaces commerciales et centres logistiques"],
+    correct:1, explanation:"L'industrie moderne cherche de la matière grise : technopôles, qualité de vie pour attirer les talents qualifiés, et connexion aux réseaux d'échanges européens et mondiaux. Les matières premières ne comptent presque plus." },
+
+  // SERVICES
+  { theme:"services", text:"Le <strong>Puy du Fou</strong> (Vendée) illustre quel concept économique ?",
+    options:["Espace productif industriel high-tech","Espace productif agricole exportateur","Espace productif de services intégré à la mondialisation","Zone industrialo-portuaire"],
+    correct:2, explanation:"Le Puy du Fou (fondé en 1977, 2,3M visiteurs en 2019) vend désormais ses spectacles en UK, Pays-Bas, Espagne, et investit 230M€ en Chine. Exemple parfait d'un service culturel devenu FTN touristique." },
+  { theme:"services", text:"Quel pourcentage des actifs français travaillent dans les <strong>services</strong> ?",
+    options:["Environ 50%","Environ 65%","Environ 80%","Environ 95%"],
+    correct:2, explanation:"Environ 80% des actifs français travaillent dans les services (secteur tertiaire), contre 20% dans l'industrie et seulement 2% dans l'agriculture. C'est la tertiarisation de l'économie." },
+  { theme:"services", text:"Paris concentre environ <strong>2 millions</strong> de quoi ?",
+    options:["Touristes par jour","Emplois métropolitains supérieurs","Entreprises industrielles","Étudiants universitaires"],
+    correct:1, explanation:"Paris concentre 2 millions d'emplois métropolitains supérieurs (banques, assurances, sièges de FTN, recherche), loin devant Lyon qui en accueille 300 000. C'est la métropolisation." },
+  { theme:"services", text:"Quels sont les principaux <strong>parcs de loisirs</strong> français cités dans le cours ?",
+    options:["Disneyland Paris, Futuroscope, Puy du Fou, Vulcania, Parc Astérix","Tour Eiffel, Versailles, Mont Saint-Michel, Louvre","Lourdes, Carcassonne, Avignon, Albi","Val de Loire, Dordogne, Provence, Alsace"],
+    correct:0, explanation:"Les 5 grands parcs : Disneyland Paris (Île-de-France), Futuroscope (Nouvelle-Aquitaine), Puy du Fou (Vendée/Pays de la Loire), Vulcania (Auvergne-Rhône-Alpes), Parc Astérix (Hauts-de-France)." },
+  { theme:"services", text:"Qu'est-ce que la <strong>métropolisation</strong> ?",
+    options:["La construction de nouvelles métropoles en zone rurale","La concentration des fonctions de commandement, des richesses et de la population dans les grandes villes","Le déplacement des industries vers les périphéries","La création de zones touristiques dans les grandes villes"],
+    correct:1, explanation:"La métropolisation désigne la concentration croissante des activités, des richesses et des décisions économiques dans les grandes métropoles, au détriment des zones périphériques et rurales." },
+];
+
+// ============================================================
+// DONNÉES CARTE
+// ============================================================
+
+// Pour chaque thème : couleur par zone et questions
+const mapThemes = {
+  agri: {
+    label: "Agriculture",
+    legend: [
+      { color: "#D4A843", label: "Agriculture exportatrice intensive" },
+      { color: "#A8C870", label: "Agriculture diversifiée / façade atlantique" },
+      { color: "#C8A87A", label: "Zones peu intégrées (montagne, polyculture)" },
+      { color: "#5C9E6A", label: "Pôles import-export / façade maritime" },
+    ],
+    zones: {
+      "nord":            { color:"#D4A843", label:"Agriculture exportatrice intensive (céréales, betterave)" },
+      "normandie":       { color:"#D4A843", label:"Agriculture exportatrice (lait, élevage, céréales)" },
+      "bretagne":        { color:"#D4A843", label:"Élevage intensif (porcs, volailles) – agriculture exportatrice" },
+      "centre":          { color:"#D4A843", label:"Cœur du Bassin parisien – grande culture exportatrice (Beauce)" },
+      "idf":             { color:"#D4A843", label:"Bassin parisien – grandes cultures céréalières" },
+      "grandest":        { color:"#D4A843", label:"Agriculture céréalière et viticole intégrée au marché" },
+      "bourgogne":       { color:"#A8C870", label:"Viticulture de renom, polyculture – agriculture diversifiée" },
+      "loire":           { color:"#A8C870", label:"Polyculture, maraîchage, viticulture – agriculture diversifiée" },
+      "aquitaine":       { color:"#5C9E6A", label:"Façade atlantique : viticulture (Bordeaux), maïs, pôle export" },
+      "occitanie":       { color:"#A8C870", label:"Viticulture, fruits et légumes – agriculture diversifiée" },
+      "massifcentral":   { color:"#C8A87A", label:"Élevage extensif, fromages (Cantal, Roquefort) – peu intégré au marché mondial" },
+      "alpes":           { color:"#C8A87A", label:"Élevage extensif, fromages (Savoie, Comté) – peu intégré au marché mondial" },
+      "pyrenees":        { color:"#C8A87A", label:"Élevage extensif, polyculture de montagne – peu intégré au marché mondial" },
+      "aura":            { color:"#A8C870", label:"Agriculture diversifiée : viticulture (Beaujolais), élevage, fruits" },
+      "paca":            { color:"#A8C870", label:"Maraîchage, viticulture, horticulture – façade méditerranéenne" },
+      "littoralmed":     { color:"#5C9E6A", label:"Façade méditerranéenne : viticulture, maraîchage, pôle export (Marseille)" },
+      "littoralatlantique": { color:"#5C9E6A", label:"Pôle import-export maritime (Le Havre) – connexion aux marchés mondiaux" },
+      "corse":           { color:"#C8A87A", label:"Agriculture peu intensive : vigne, châtaignier, élevage extensif" },
+    },
+    questions: [
+      { zone:"centre", q:"Quelle est la caractéristique agricole principale du <strong>Bassin parisien</strong> ?",
+        options:["Élevage extensif et fromages","Grande culture exportatrice (céréales, betterave sucrière)","Viticulture de prestige","Agriculture biologique"],
+        correct:1, exp:"Le Bassin parisien (Beauce, Brie, Picardie) est le grenier de la France : plaines immenses, mécanisation poussée, production céréalière massivement exportée." },
+      { zone:"massifcentral", q:"Pourquoi le <strong>Massif Central</strong> est-il peu intégré au marché agricole mondial ?",
+        options:["Manque d'eau","Relief difficile, élevage extensif, productions locales (fromages) peu adaptées à l'export massif","Trop de pollution industrielle","Manque de main-d'œuvre"],
+        correct:1, exp:"Le relief accidenté empêche la mécanisation intensive. On y pratique l'élevage extensif et la production fromagère (Cantal, Roquefort, Saint-Nectaire) — produits de qualité mais circuits courts ou spécialisés." },
+      { zone:"bretagne", q:"La <strong>Bretagne</strong> est un exemple d'agriculture exportatrice. Laquelle ?",
+        options:["Viticulture et céréales","Élevage intensif (porcs, volailles, bovins lait) et légumes","Canne à sucre et fruits exotiques","Arboriculture fruitière"],
+        correct:1, exp:"La Bretagne est le premier pôle d'élevage intensif français. Les industries agroalimentaires bretonnes exportent massivement vers l'Europe et le monde." },
+      { zone:"alpes", q:"Quelle agriculture pratique-t-on dans les <strong>Alpes</strong> ?",
+        options:["Grandes cultures céréalières","Maraîchage intensif sous serre","Élevage extensif et production fromagère (Comté, fromages savoyards)","Viticulture d'exportation"],
+        correct:2, exp:"Les Alpes : altitude, pentes, neige — impossible d'y faire de l'agriculture intensive. L'élevage extensif en estive et les fromages AOC (Comté, Beaufort, Reblochon) sont les productions typiques." },
+      { zone:"aquitaine", q:"La <strong>Nouvelle-Aquitaine</strong> sur la façade atlantique, c'est surtout :",
+        options:["Élevage porcin intensif","Viticulture de prestige (Bordeaux), maïs et pôle d'export maritime","Grandes cultures céréalières","Agriculture de montagne"],
+        correct:1, exp:"Bordeaux est la première région viticole d'exportation mondiale. La façade atlantique combine viticulture, maïs (dans les Landes) et les ports comme Bordeaux pour l'export." },
+    ]
+  },
+
+  indus: {
+    label: "Industrie",
+    legend: [
+      { color:"#7B5EA7", label:"Grande région industrielle / pôle dominant" },
+      { color:"#C0A0D0", label:"Ancienne région industrielle en reconversion" },
+      { color:"#E8A030", label:"Arc des hautes technologies" },
+      { color:"#3A7CA5", label:"Zone industrialo-portuaire (ZIP)" },
+    ],
+    zones: {
+      "nord":            { color:"#C0A0D0", label:"Ancienne région industrielle en reconversion (charbon, acier, textile → désindustrialisation)" },
+      "idf":             { color:"#7B5EA7", label:"1er pôle industriel français – sièges sociaux, R&D, industries de pointe" },
+      "normandie":       { color:"#3A7CA5", label:"ZIP : Le Havre – 1er port français de conteneurs, industries pétrochimiques" },
+      "bretagne":        { color:"#E8A030", label:"Arc des hautes technologies : industries agroalimentaires, télécoms (Rennes)" },
+      "grandest":        { color:"#C0A0D0", label:"Ancienne région industrielle en reconversion (sidérurgie Lorraine, Alsace industrielle)" },
+      "centre":          { color:"#7B5EA7", label:"Industries liées au Bassin parisien : automobile, aéronautique, pharmacie" },
+      "bourgogne":       { color:"#C0A0D0", label:"Ancienne industrie en reconversion, industries agroalimentaires" },
+      "loire":           { color:"#3A7CA5", label:"ZIP Saint-Nazaire – construction navale, aéronautique (Airbus), industrie littorale" },
+      "aquitaine":       { color:"#E8A030", label:"Arc hautes technologies : aéronautique Bordeaux, industries de défense" },
+      "aura":            { color:"#7B5EA7", label:"2e pôle industriel français : chimie, pharmacie (Sanofi/Marcy-l'Étoile), mécanique" },
+      "occitanie":       { color:"#E8A030", label:"Arc hautes technologies : aéronautique Toulouse (Airbus), spatial (CNES)" },
+      "massifcentral":   { color:"#C0A0D0", label:"Espace peu industrialisé, quelques industries diffuses" },
+      "alpes":           { color:"#E8A030", label:"Industries de haute technologie : électronique (Grenoble/STMicroelectronics)" },
+      "paca":            { color:"#E8A030", label:"Arc hautes technologies : industries high-tech Nice/Sophia Antipolis, ZIP Marseille-Fos" },
+      "littoralmed":     { color:"#3A7CA5", label:"ZIP Marseille-Fos – 1er port français en tonnage, industrie pétrochimique" },
+      "littoralatlantique": { color:"#3A7CA5", label:"ZIP Le Havre – industries portuaires, logistique internationale" },
+      "pyrenees":        { color:"#C0A0D0", label:"Espace peu industrialisé" },
+      "corse":           { color:"#C0A0D0", label:"Très peu industrialisée" },
+    },
+    questions: [
+      { zone:"nord", q:"Pourquoi le <strong>Nord (Hauts-de-France)</strong> est-il une ancienne région industrielle en reconversion ?",
+        options:["Manque d'eau et de ressources","Épuisement du charbon et de l'acier, délocalisations, concurrence mondiale – désindustrialisation","Trop éloigné des ports","Politique gouvernementale anti-industrielle"],
+        correct:1, exp:"Le Nord était basé sur le charbon et l'acier. L'épuisement des ressources + la concurrence mondiale + les délocalisations (ex: PSA Douvrain vers la Slovaquie, 1000 emplois perdus) ont provoqué une forte désindustrialisation." },
+      { zone:"aura", q:"Pourquoi la région <strong>AURA / Lyon</strong> est-elle un grand pôle industriel ?",
+        options:["Grâce à ses ressources minières","Grâce à la chimie, la pharmacie (Sanofi Marcy-l'Étoile), la mécanique et sa position européenne clé","Grâce à son agriculture intensive","Grâce au tourisme alpin"],
+        correct:1, exp:"Lyon est le 2e pôle industriel français : chimie, pharmacie avec Sanofi Pasteur à Marcy-l'Étoile (vaccins, 3500 employés, présent dans 7 pays), mécanique. Sa position au carrefour de l'Europe est un facteur de localisation permanent essentiel." },
+      { zone:"occitanie", q:"Toulouse (Occitanie) est dans l'arc des hautes technologies grâce à quelle industrie ?",
+        options:["Industrie textile","Aéronautique et spatial (Airbus, CNES) – industrie high-tech","Industrie sidérurgique","Agroalimentaire"],
+        correct:1, exp:"Toulouse abrite Airbus (4e avionneur mondial), le CNES (agence spatiale française) et un écosystème de sous-traitants high-tech. C'est l'exemple type d'espace industriel dynamique intégré à la mondialisation." },
+      { zone:"littoralmed", q:"Marseille-Fos est une <strong>ZIP</strong>. Qu'est-ce que cela signifie concrètement ?",
+        options:["Zone d'industries alimentaires","Zone Industrialo-Portuaire : port aménagé pour accueillir des industries liées au commerce maritime mondial","Zone d'innovation pharmaceutique","Zone de protection environnementale"],
+        correct:1, exp:"La ZIP Marseille-Fos est le 1er port français en tonnage. Elle reçoit les conteneurs du monde entier, abrite des raffineries et des industries pétrochimiques. C'est une politique publique d'aménagement pour connecter la France à la mondialisation." },
+      { zone:"alpes", q:"Grenoble (Alpes) est dans l'arc des hautes technologies. Pourquoi ?",
+        options:["Grâce à l'industrie minière","Grâce à l'électronique et aux semi-conducteurs (STMicroelectronics) et à la proximité des universités","Grâce à l'agriculture alpine","Grâce au tourisme de montagne uniquement"],
+        correct:1, exp:"Grenoble est une technopole de premier rang : STMicroelectronics (semi-conducteurs), CEA (énergie atomique), MINATEC (nanotechnologies). La proximité des universités et le cadre de vie attractif sont des facteurs nouveaux de localisation." },
+    ]
+  },
+
+  service: {
+    label: "Services",
+    legend: [
+      { color:"#3A7CA5", label:"Concentration d'emplois métropolitains supérieurs" },
+      { color:"#5BA87A", label:"Espaces touristiques majeurs (parcs, patrimoine)" },
+      { color:"#8BC4E0", label:"Tourisme balnéaire (littoraux)" },
+      { color:"#B0C8E8", label:"Tourisme de montagne (sports d'hiver)" },
+    ],
+    zones: {
+      "idf":             { color:"#3A7CA5", label:"Hyperpôle de services : 2M d'emplois métropolitains supérieurs, Disneyland Paris, Versailles, Louvre" },
+      "nord":            { color:"#5BA87A", label:"Patrimoine : Parc Astérix, côtes de la Manche, Nausicaá (Boulogne)" },
+      "normandie":       { color:"#5BA87A", label:"Tourisme patrimonial : Mont Saint-Michel, plages du Débarquement, impressionnisme" },
+      "bretagne":        { color:"#8BC4E0", label:"Tourisme balnéaire atlantique + patrimoine mégalithique (Carnac)" },
+      "grandest":        { color:"#5BA87A", label:"Route des vins d'Alsace, cathédrales, mémoire 1ère et 2e Guerre mondiale" },
+      "centre":          { color:"#5BA87A", label:"Châteaux de la Loire (Val de Loire, patrimoine UNESCO), Futuroscope (Poitiers)" },
+      "bourgogne":       { color:"#5BA87A", label:"Route des vins de Bourgogne, patrimoine Roman, gastronomie" },
+      "loire":           { color:"#5BA87A", label:"Puy du Fou (Vendée) – 3e parc de loisirs français, ambition internationale" },
+      "aquitaine":       { color:"#8BC4E0", label:"Tourisme balnéaire (côte atlantique, surf), Dordogne (préhistoire), Route des vins de Bordeaux" },
+      "aura":            { color:"#3A7CA5", label:"Lyon : 300 000 emplois métropolitains supérieurs, 2e métropole de services. Vulcania (Puy-de-Dôme)" },
+      "occitanie":       { color:"#5BA87A", label:"Lourdes (pèlerinage), Carcassonne (cité médiévale), Avignon, Canal du Midi" },
+      "massifcentral":   { color:"#5BA87A", label:"Vulcania (parcs naturels volcaniques), tourisme vert, Cévennes" },
+      "alpes":           { color:"#B0C8E8", label:"1ère zone de sports d'hiver mondiale : Chamonix, Les Deux Alpes, Megève" },
+      "paca":            { color:"#8BC4E0", label:"Côte d'Azur – tourisme balnéaire de prestige, Cannes, Nice, Antibes. Sophia Antipolis (services high-tech)" },
+      "littoralmed":     { color:"#8BC4E0", label:"Littoral méditerranéen balnéaire, Calanques (parc naturel marin), Marseille" },
+      "littoralatlantique": { color:"#8BC4E0", label:"Tourisme balnéaire manche/atlantique : Étretat, Deauville, Saint-Malo" },
+      "pyrenees":        { color:"#B0C8E8", label:"Tourisme de montagne et de sports d'hiver, Lourdes (pèlerinage majeur)" },
+      "corse":           { color:"#8BC4E0", label:"Tourisme balnéaire et montagnard – destination touristique française majeure" },
+    },
+    questions: [
+      { zone:"idf", q:"Pourquoi l'<strong>Île-de-France</strong> est-elle le premier pôle de services en France ?",
+        options:["Grâce à son agriculture","Grâce à la métropolisation : concentration de sièges sociaux, banques, FTN, et 2M d'emplois métropolitains supérieurs","Grâce à son industrie manufacturière","Grâce à son port maritime"],
+        correct:1, exp:"Paris est l'hyperpôle français : 2 millions d'emplois métropolitains supérieurs (banques, assurances, sièges de multinationales, R&D), Disneyland Paris (1er parc européen), Versailles, Louvre. La métropolisation y est maximale." },
+      { zone:"loire", q:"Le <strong>Puy du Fou</strong> (Pays de la Loire) est intégré à la mondialisation. Comment ?",
+        options:["Il exporte des produits agricoles vendéens","Il vend ses spectacles en UK, Pays-Bas, Espagne et investit 230M€ en Chine","Il accueille des sièges sociaux de FTN","Il possède un port international"],
+        correct:1, exp:"Le Puy du Fou (2,3M visiteurs/an, 30x plus qu'en 1977) exporte son savoir-faire de spectacle : Angleterre, Pays-Bas, Espagne (Toledo). Il est en train d'investir 230M€ pour s'implanter en Chine. C'est une FTN du divertissement." },
+      { zone:"alpes", q:"Les <strong>Alpes</strong> sont le premier espace de quel type de service touristique ?",
+        options:["Tourisme balnéaire","Tourisme culturel et patrimonial","Tourisme de montagne et sports d'hiver – 1ère zone mondiale","Tourisme d'affaires et de congrès"],
+        correct:2, exp:"Les Alpes françaises accueillent les plus grandes stations de ski mondiales : Chamonix, Les Deux Alpes, Courchevel, Megève. C'est un espace de services touristiques très bien intégré à la mondialisation (clientèle internationale)." },
+      { zone:"aura", q:"<strong>Lyon</strong> est la 2e métropole de services. Qu'est-ce qui le prouve ?",
+        options:["Elle a le 2e port de France","Elle concentre 300 000 emplois métropolitains supérieurs, loin devant les autres villes après Paris","Elle a le plus grand aéroport de province","Elle accueille le plus de touristes étrangers"],
+        correct:1, exp:"Lyon concentre 300 000 emplois métropolitains supérieurs : banques, sièges régionaux de grandes entreprises, universités, centres de recherche. C'est la 2e métropole française après Paris, très loin devant les autres." },
+      { zone:"paca", q:"La <strong>Côte d'Azur (PACA)</strong> est un espace de services. Lequel principalement ?",
+        options:["Services industriels et logistiques","Tourisme balnéaire de prestige et services high-tech (Sophia Antipolis)","Agriculture et agroalimentaire","Services médicaux et hospitaliers"],
+        correct:1, exp:"La Côte d'Azur cumule tourisme balnéaire haut de gamme (Cannes, Nice, Antibes) et technopole Sophia Antipolis (2e technopole européenne, 35 000 travailleurs, entreprises high-tech mondiales). Double intégration à la mondialisation." },
+    ]
+  }
+};
+
+// ============================================================
+// ÉTAT GLOBAL
+// ============================================================
+let quizScore = 0, quizAnswered = 0;
+let quizFilteredQ = [], quizAnsweredIds = new Set();
+let currentTheme = "all";
+
+let mapTheme = "agri";
+let mapScore = 0, mapAnswered = 0;
+let mapQueue = [], mapCurrentZone = null;
+let mapAnsweredZones = new Set();
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(tab, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("tab-quiz").style.display = tab === "quiz" ? "block" : "none";
+  document.getElementById("tab-carte").style.display = tab === "carte" ? "block" : "none";
+  document.getElementById("tab-lexique").style.display = tab === "lexique" ? "block" : "none";
+  if (tab === "lexique") renderLexique();
+  if (tab === "carte") initMap();
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function updateQuizScore() {
+  document.getElementById("scoreBadge").textContent = `Score : ${quizScore} / ${quizAnswered}`;
+}
+
+function setTheme(theme, evt) {
+  currentTheme = theme;
+  document.querySelectorAll("nav.themes button").forEach(b => b.classList.remove("active"));
+  evt.target.classList.add("active");
+  quizScore = 0; quizAnswered = 0; quizAnsweredIds = new Set();
+  updateQuizScore();
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const main = document.getElementById("main-quiz");
+  main.innerHTML = "";
+  quizFilteredQ = currentTheme === "all"
+    ? shuffle(questions)
+    : shuffle(questions.filter(q => q.theme === currentTheme));
+
+  const title = document.createElement("div");
+  title.className = "section-title";
+  const labels = { all:"🗺️ Toutes les questions", agricole:"🌾 Agriculture", industriel:"🏭 Industrie", services:"🎡 Services" };
+  title.textContent = labels[currentTheme];
+  main.appendChild(title);
+
+  const pLabel = document.createElement("div");
+  pLabel.className = "progress-label"; pLabel.id = "progLabel";
+  pLabel.textContent = `0 / ${quizFilteredQ.length} questions`;
+  main.appendChild(pLabel);
+
+  const pWrap = document.createElement("div"); pWrap.className = "progress-bar-wrap";
+  const pBar = document.createElement("div"); pBar.className = "progress-bar"; pBar.id = "progBar"; pBar.style.width = "0%";
+  pWrap.appendChild(pBar); main.appendChild(pWrap);
+
+  quizFilteredQ.forEach((q, i) => main.appendChild(buildQCard(q, i)));
+}
+
+function buildQCard(q, index) {
+  const card = document.createElement("div"); card.className = "question-card"; card.id = `card-${index}`;
+  const label = document.createElement("div"); label.className = "q-label";
+  const tl = { agricole:"🌾 Agriculture", industriel:"🏭 Industrie", services:"🎡 Services" };
+  label.textContent = (tl[q.theme] || q.theme) + `  ·  Q${index + 1}`;
+  card.appendChild(label);
+  const text = document.createElement("div"); text.className = "q-text"; text.innerHTML = q.text;
+  card.appendChild(text);
+  const opts = document.createElement("div"); opts.className = "options";
+  const feedback = document.createElement("div"); feedback.className = "feedback";
+  q.options.forEach((opt, oi) => {
+    const btn = document.createElement("button"); btn.className = "option-btn"; btn.textContent = opt;
+    btn.onclick = () => handleQuizAnswer(q, index, oi, opts, card, feedback);
+    opts.appendChild(btn);
+  });
+  card.appendChild(opts); card.appendChild(feedback);
+  return card;
+}
+
+function handleQuizAnswer(q, index, chosen, opts, card, feedback) {
+  if (quizAnsweredIds.has(index)) return;
+  quizAnsweredIds.add(index); quizAnswered++;
+  const btns = opts.querySelectorAll(".option-btn");
+  btns.forEach(b => b.disabled = true);
+  const ok = chosen === q.correct;
+  if (ok) quizScore++;
+  btns[chosen].classList.add(ok ? "selected-correct" : "selected-incorrect");
+  if (!ok) btns[q.correct].classList.add("reveal-correct");
+  card.classList.add(ok ? "correct" : "incorrect");
+  feedback.className = "feedback " + (ok ? "correct" : "incorrect");
+  feedback.innerHTML = ok
+    ? `✅ <strong>Bravo !</strong> ${q.explanation}`
+    : `❌ <strong>Pas tout à fait.</strong> Bonne réponse : <strong>${q.options[q.correct]}</strong>. ${q.explanation}`;
+  updateQuizScore();
+  const total = quizFilteredQ.length;
+  const pBar = document.getElementById("progBar");
+  const pLabel = document.getElementById("progLabel");
+  if (pBar) pBar.style.width = (quizAnsweredIds.size / total * 100) + "%";
+  if (pLabel) pLabel.textContent = `${quizAnsweredIds.size} / ${total} questions`;
+  setTimeout(() => feedback.scrollIntoView({ behavior:"smooth", block:"nearest" }), 100);
+}
+
+// ============================================================
+// LEXIQUE
+// ============================================================
+function renderLexique() {
+  const grid = document.getElementById("lexiqueGrid");
+  grid.innerHTML = "";
+  lexique.forEach((item, i) => {
+    const card = document.createElement("div"); card.className = "lex-card";
+    const term = document.createElement("div"); term.className = "lex-term";
+    term.innerHTML = `${item.term} <span class="lex-toggle" id="t${i}">+</span>`;
+    const def = document.createElement("div"); def.className = "lex-def"; def.id = `d${i}`; def.textContent = item.def;
+    term.onclick = () => {
+      document.getElementById(`d${i}`).classList.toggle("open");
+      const t = document.getElementById(`t${i}`);
+      t.classList.toggle("open");
+      t.textContent = t.classList.contains("open") ? "×" : "+";
+    };
+    card.appendChild(term); card.appendChild(def); grid.appendChild(card);
+  });
+}
+
+// ============================================================
+// CARTE INTERACTIVE
+// ============================================================
+function setMapTheme(theme, btn) {
+  mapTheme = theme;
+  document.querySelectorAll(".map-theme-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  mapScore = 0; mapAnswered = 0; mapAnsweredZones = new Set(); mapCurrentZone = null;
+  initMap();
+}
+
+function initMap() {
+  const data = mapThemes[mapTheme];
+  // Colora le zone
+  Object.keys(data.zones).forEach(zid => {
+    const el = document.getElementById("zone-" + zid);
+    if (el) {
+      el.setAttribute("fill", data.zones[zid].color);
+      el.classList.remove("highlighted", "correct-ans", "wrong-ans");
+    }
+  });
+  // Legenda
+  const leg = document.getElementById("mapLegend");
+  leg.innerHTML = `<h4>Légende</h4>` + data.legend.map(l =>
+    `<div class="legend-item"><div class="legend-swatch" style="background:${l.color}"></div>${l.label}</div>`
+  ).join("");
+  // Panel reset
+  document.getElementById("mapQuestion").innerHTML = `<div class="map-intro"><span class="arrow">👆</span>Clique sur une zone colorée pour commencer !</div>`;
+  document.getElementById("mapChoices").innerHTML = "";
+  document.getElementById("mapFeedback").className = "map-feedback";
+  document.getElementById("mapNextBtn").style.display = "none";
+  updateMapScore();
+  // Prepara coda domande
+  mapQueue = shuffle(data.questions.map((q, i) => ({ ...q, idx: i })));
+}
+
+function updateMapScore() {
+  document.getElementById("mapScoreDisplay").textContent = `Score : ${mapScore} / ${mapAnswered}`;
+}
+
+function zoneClick(zoneId) {
+  const data = mapThemes[mapTheme];
+  if (!data.zones[zoneId]) return;
+
+  // Trova domanda per questa zona (se esiste)
+  const q = mapThemes[mapTheme].questions.find(q => q.zone === zoneId);
+
+  // Reset highlight
+  document.querySelectorAll(".map-zone").forEach(el => el.classList.remove("highlighted"));
+  const el = document.getElementById("zone-" + zoneId);
+  if (el) el.classList.add("highlighted");
+
+  mapCurrentZone = zoneId;
+  const panel = document.getElementById("mapQuestion");
+  const choices = document.getElementById("mapChoices");
+  const feedback = document.getElementById("mapFeedback");
+  const nextBtn = document.getElementById("mapNextBtn");
+
+  feedback.className = "map-feedback";
+  nextBtn.style.display = "none";
+
+  if (q) {
+    // Zona con domanda
+    panel.innerHTML = q.q;
+    choices.innerHTML = "";
+    q.options.forEach((opt, oi) => {
+      const btn = document.createElement("button"); btn.className = "map-choice"; btn.textContent = opt;
+      btn.onclick = () => handleMapAnswer(q, zoneId, oi, choices, feedback, nextBtn, el);
+      choices.appendChild(btn);
+    });
+  } else {
+    // Zona senza domanda specifica: mostra solo info
+    panel.innerHTML = `<strong>${zoneId.toUpperCase()}</strong><br><br>${data.zones[zoneId].label}`;
+    choices.innerHTML = "";
+    feedback.className = "map-feedback";
+  }
+}
+
+function handleMapAnswer(q, zoneId, chosen, choices, feedback, nextBtn, zoneEl) {
+  const btns = choices.querySelectorAll(".map-choice");
+  btns.forEach(b => b.disabled = true);
+  const ok = chosen === q.correct;
+  if (ok) mapScore++;
+  mapAnswered++;
+  btns[chosen].classList.add(ok ? "correct" : "incorrect");
+  if (!ok) btns[q.correct].classList.add("reveal");
+  feedback.className = "map-feedback " + (ok ? "correct" : "incorrect");
+  feedback.innerHTML = ok
+    ? `✅ <strong>Bravo !</strong> ${q.exp}`
+    : `❌ Bonne réponse : <strong>${q.options[q.correct]}</strong>. ${q.exp}`;
+  if (zoneEl) zoneEl.classList.add(ok ? "correct-ans" : "wrong-ans");
+  updateMapScore();
+  nextBtn.style.display = "block";
+}
+
+function nextMapQuestion() {
+  // Suggerisci zona successiva
+  const allQ = mapThemes[mapTheme].questions;
+  const unanswered = allQ.filter(q => !document.getElementById("zone-" + q.zone)?.classList.contains("correct-ans") && !document.getElementById("zone-" + q.zone)?.classList.contains("wrong-ans"));
+  if (unanswered.length > 0) {
+    const next = unanswered[Math.floor(Math.random() * unanswered.length)];
+    zoneClick(next.zone);
+    const el = document.getElementById("zone-" + next.zone);
+    if (el) el.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  } else {
+    document.getElementById("mapQuestion").innerHTML = `<strong>🎉 Tu as répondu à toutes les questions !</strong><br><br>Score final : ${mapScore} / ${mapAnswered}`;
+    document.getElementById("mapChoices").innerHTML = "";
+    document.getElementById("mapNextBtn").style.display = "none";
+  }
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderQuiz();
+</script>
+</body>
+</html>
