@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histoire · Brevet – Alma</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@300;500;700&display=swap');
+
+:root {
+  --fond: #F7F4EE;
+  --blanc: #FFFFFF;
+  --gris: #6B6560;
+  --neutre: #E8E2D9;
+  --terre: #3D2B1F;
+
+  --c1: #B5432A;   /* WW1 - rouge */
+  --c2: #6B3FA0;   /* Totalitarismes - violet */
+  --c3: #2C3E6B;   /* WW2 - bleu nuit */
+  --c4: #1A6B45;   /* France occupée - vert foncé */
+  --c5: #B07D2A;   /* Guerre froide - ocre */
+  --c6: #3A7CA5;   /* Décolonisation - bleu */
+
+  --correct: #2E7D50;
+  --erreur: #B03020;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Atkinson Hyperlegible', sans-serif;
+  background: var(--fond);
+  color: var(--terre);
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* HEADER */
+header {
+  background: var(--terre);
+  color: #F0D090;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+header h1 { font-family: 'Lexend', sans-serif; font-size: 1.25rem; font-weight: 700; }
+header p { font-size: 0.82rem; color: #C8A870; }
+.score-badge {
+  background: #F0D090; color: var(--terre);
+  font-family: 'Lexend', sans-serif; font-weight: 700;
+  font-size: 0.9rem; padding: 0.4rem 1rem; border-radius: 2rem;
+  white-space: nowrap;
+}
+
+/* TABS */
+.tab-nav {
+  display: flex;
+  background: #EDE8DF;
+  border-bottom: 2px solid #D4C9B5;
+  overflow-x: auto;
+}
+.tab-btn {
+  flex: 1; min-width: 100px;
+  padding: 0.9rem 0.5rem;
+  font-family: 'Lexend', sans-serif; font-size: 0.85rem; font-weight: 500;
+  border: none; background: transparent; cursor: pointer;
+  color: var(--gris); border-bottom: 3px solid transparent;
+  transition: all 0.2s; white-space: nowrap;
+}
+.tab-btn.active { color: var(--terre); border-bottom-color: #B07D2A; background: var(--fond); }
+.tab-btn:hover:not(.active) { background: #E0D9CE; }
+
+/* MAIN CONTAINER */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.2rem 4rem; }
+
+.section-title {
+  font-family: 'Lexend', sans-serif; font-size: 1rem; font-weight: 700;
+  color: var(--terre); margin-bottom: 1.2rem; padding-bottom: 0.4rem;
+  border-bottom: 3px solid #B07D2A;
+}
+
+/* =============================================
+   TIMELINE
+   ============================================= */
+.chapter-filter {
+  display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+}
+.chap-btn {
+  font-family: 'Lexend', sans-serif; font-size: 0.78rem; font-weight: 600;
+  padding: 0.4rem 0.9rem; border: 2px solid transparent;
+  border-radius: 2rem; cursor: pointer; transition: all 0.2s;
+  background: var(--blanc); color: var(--gris);
+}
+.chap-btn.active { color: #fff; }
+.chap-btn[data-chap="all"].active { background: var(--terre); border-color: var(--terre); }
+.chap-btn[data-chap="1"].active { background: var(--c1); border-color: var(--c1); }
+.chap-btn[data-chap="2"].active { background: var(--c2); border-color: var(--c2); }
+.chap-btn[data-chap="3"].active { background: var(--c3); border-color: var(--c3); }
+.chap-btn[data-chap="4"].active { background: var(--c4); border-color: var(--c4); }
+.chap-btn[data-chap="5"].active { background: var(--c5); border-color: var(--c5); }
+.chap-btn[data-chap="6"].active { background: var(--c6); border-color: var(--c6); }
+
+.chap-btn:hover:not(.active) { border-color: var(--gris); }
+
+/* Timeline vertical */
+.timeline {
+  position: relative;
+  padding-left: 2.5rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 14px; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6));
+  border-radius: 2px;
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+.tl-item.hidden { display: none; }
+
+.tl-dot {
+  position: absolute;
+  left: -2.1rem;
+  top: 0.6rem;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px currentColor;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px;
+  transition: transform 0.2s;
+  z-index: 1;
+}
+.tl-item:hover .tl-dot { transform: scale(1.3); }
+
+.tl-card {
+  background: var(--blanc);
+  border-radius: 0.8rem;
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border-left: 4px solid currentColor;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.tl-item:hover .tl-card { box-shadow: 0 4px 16px rgba(0,0,0,0.12); transform: translateX(3px); }
+
+.tl-header {
+  display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.3rem;
+}
+.tl-date {
+  font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 0.92rem;
+}
+.tl-icon { font-size: 1.1rem; }
+.tl-title { font-size: 0.95rem; font-weight: 700; }
+.tl-body {
+  font-size: 0.88rem; color: #555; line-height: 1.5;
+  display: none; margin-top: 0.5rem; padding-top: 0.5rem;
+  border-top: 1px solid var(--neutre);
+}
+.tl-body.open { display: block; }
+.tl-chap-tag {
+  display: inline-block; font-size: 0.7rem; font-family: 'Lexend', sans-serif;
+  font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 1rem;
+  color: #fff; margin-bottom: 0.4rem;
+}
+
+/* CORRECTION FLAG */
+.correction {
+  background: #FFF3CD; border-left: 3px solid #F0A830;
+  padding: 0.4rem 0.7rem; border-radius: 0.3rem;
+  font-size: 0.82rem; margin-top: 0.5rem; color: #7A5000;
+}
+
+/* =============================================
+   QUIZ
+   ============================================= */
+.quiz-filters {
+  display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem;
+}
+.qf-btn {
+  font-family: 'Lexend', sans-serif; font-size: 0.78rem; font-weight: 600;
+  padding: 0.4rem 0.9rem; border: 2px solid var(--neutre);
+  border-radius: 2rem; cursor: pointer; transition: all 0.2s;
+  background: var(--blanc); color: var(--gris);
+}
+.qf-btn.active { background: var(--terre); color: #F0D090; border-color: var(--terre); }
+
+.progress-label { font-size: 0.8rem; color: var(--gris); margin-bottom: 0.3rem; font-family: 'Lexend', sans-serif; }
+.progress-bar-wrap { background: var(--neutre); border-radius: 1rem; height: 7px; margin-bottom: 1.5rem; overflow: hidden; }
+.progress-bar { background: linear-gradient(90deg, #B07D2A, #F0A830); height: 100%; border-radius: 1rem; transition: width 0.4s ease; width: 0%; }
+
+.q-card {
+  background: var(--blanc); border-radius: 1rem; padding: 1.6rem;
+  margin-bottom: 1.1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  border-left: 5px solid #B07D2A; transition: border-color 0.3s;
+}
+.q-card.correct { border-left-color: var(--correct); }
+.q-card.incorrect { border-left-color: var(--erreur); }
+
+.q-meta {
+  font-family: 'Lexend', sans-serif; font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gris);
+  margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;
+}
+.q-chap-dot {
+  width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+}
+
+.q-text { font-size: 1.05rem; line-height: 1.7; margin-bottom: 1.1rem; }
+.q-text strong { font-weight: 700; }
+
+.options { display: flex; flex-direction: column; gap: 0.55rem; }
+.opt-btn {
+  font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 0.97rem;
+  text-align: left; padding: 0.75rem 1rem;
+  border: 2px solid var(--neutre); border-radius: 0.6rem;
+  background: var(--fond); color: var(--terre); cursor: pointer;
+  transition: all 0.18s; line-height: 1.5;
+}
+.opt-btn:hover:not(:disabled) { border-color: #B07D2A; background: #FDF8EE; }
+.opt-btn.sel-correct { background: #EAF5EE; border-color: var(--correct); color: #1A4D30; font-weight: 700; }
+.opt-btn.sel-wrong { background: #FDECEA; border-color: var(--erreur); color: #7A1A10; font-weight: 700; }
+.opt-btn.reveal { background: #EAF5EE; border-color: var(--correct); color: #1A4D30; }
+.opt-btn:disabled { cursor: default; }
+
+.feedback {
+  margin-top: 0.9rem; padding: 0.8rem 1rem; border-radius: 0.6rem;
+  font-size: 0.9rem; line-height: 1.6; display: none;
+}
+.feedback.correct { background: #EAF5EE; color: #1A4D30; display: block; }
+.feedback.incorrect { background: #FDECEA; color: #7A1A10; display: block; }
+
+/* =============================================
+   LEXIQUE HISTOIRE
+   ============================================= */
+.lex-grid { display: flex; flex-direction: column; gap: 0.7rem; }
+.lex-card { background: var(--blanc); border-radius: 0.8rem; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); cursor: pointer; }
+.lex-term {
+  color: #fff; font-family: 'Lexend', sans-serif; font-weight: 600; font-size: 0.92rem;
+  padding: 0.8rem 1.1rem; display: flex; justify-content: space-between; align-items: center;
+}
+.lex-toggle { font-size: 1.1rem; transition: transform 0.2s; flex-shrink: 0; }
+.lex-toggle.open { transform: rotate(45deg); }
+.lex-def { padding: 0.9rem 1.1rem; font-size: 0.9rem; line-height: 1.6; display: none; border-top: 2px solid var(--neutre); }
+.lex-def.open { display: block; }
+
+/* CORRECTIONS BANNER */
+.corrections-banner {
+  background: #FFF8E8; border: 2px solid #F0A830; border-radius: 0.8rem;
+  padding: 1.1rem 1.3rem; margin-bottom: 1.5rem;
+}
+.corrections-banner h3 { font-family: 'Lexend', sans-serif; font-size: 0.9rem; color: #7A5000; margin-bottom: 0.6rem; }
+.corrections-banner li { font-size: 0.88rem; color: #5A3800; margin-left: 1.2rem; margin-bottom: 0.3rem; line-height: 1.5; }
+
+@media (max-width: 600px) {
+  header { padding: 1rem; }
+  .tab-btn { font-size: 0.75rem; padding: 0.7rem 0.3rem; }
+  main { padding: 1rem 0.8rem 3rem; }
+  .q-card, .tl-card { padding: 1.1rem 0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Histoire · Brevet – Alma</h1>
+    <p>Première Guerre Mondiale → Guerre Froide</p>
+  </div>
+  <div class="score-badge" id="scoreBadge">Score : 0 / 0</div>
+</header>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('timeline', this)">📅 Frise</button>
+  <button class="tab-btn" onclick="switchTab('quiz', this)">📝 Quiz</button>
+  <button class="tab-btn" onclick="switchTab('lexique', this)">📖 Lexique</button>
+</div>
+
+<!-- =============================================
+     TAB: TIMELINE
+     ============================================= -->
+<div id="tab-timeline" class="tab-content active">
+<main>
+  <div class="section-title">📅 Frise chronologique interactive</div>
+
+  <div class="corrections-banner">
+    <h3>⚠️ 3 corrections importantes à mémoriser</h3>
+    <ul>
+      <li>Le Pacte Germano-Soviétique = <strong>23 août 1939</strong> (pas le 26)</li>
+      <li>La Shoah = environ <strong>6 millions</strong> de Juifs tués (pas 27 millions)</li>
+      <li>La Guerre Froide se termine en <strong>1991</strong> (dissolution de l'URSS)</li>
+    </ul>
+  </div>
+
+  <div class="chapter-filter">
+    <button class="chap-btn active" data-chap="all" onclick="filterChap('all', this)">Tout</button>
+    <button class="chap-btn" data-chap="1" onclick="filterChap('1', this)">💣 Ch.1 – 1ère GM</button>
+    <button class="chap-btn" data-chap="2" onclick="filterChap('2', this)">☭ Ch.2 – Totalitarismes</button>
+    <button class="chap-btn" data-chap="3" onclick="filterChap('3', this)">⚔️ Ch.3 – 2ème GM</button>
+    <button class="chap-btn" data-chap="4" onclick="filterChap('4', this)">🇫🇷 Ch.4 – France occupée</button>
+    <button class="chap-btn" data-chap="5" onclick="filterChap('5', this)">🧊 Ch.5/6 – Guerre froide</button>
+  </div>
+
+  <p style="font-size:0.85rem;color:var(--gris);margin-bottom:1.2rem;font-style:italic;">
+    Clique sur un événement pour voir les détails et le contexte 👇
+  </p>
+
+  <div class="timeline" id="timeline"></div>
+</main>
+</div>
+
+<!-- =============================================
+     TAB: QUIZ
+     ============================================= -->
+<div id="tab-quiz" class="tab-content">
+<main>
+  <div class="section-title">📝 Quiz – Histoire</div>
+  <div class="quiz-filters">
+    <button class="qf-btn active" onclick="setQuizFilter('all', this)">Tout</button>
+    <button class="qf-btn" onclick="setQuizFilter('1', this)">💣 1ère GM</button>
+    <button class="qf-btn" onclick="setQuizFilter('2', this)">☭ Totalitarismes</button>
+    <button class="qf-btn" onclick="setQuizFilter('3', this)">⚔️ 2ème GM</button>
+    <button class="qf-btn" onclick="setQuizFilter('4', this)">🇫🇷 France occupée</button>
+    <button class="qf-btn" onclick="setQuizFilter('5', this)">🧊 Guerre froide</button>
+  </div>
+  <div class="progress-label" id="progLabel">0 / 0 questions</div>
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progBar"></div></div>
+  <div id="quiz-container"></div>
+</main>
+</div>
+
+<!-- =============================================
+     TAB: LEXIQUE
+     ============================================= -->
+<div id="tab-lexique" class="tab-content">
+<main>
+  <div class="section-title">📖 Lexique – Définitions clés</div>
+  <p style="font-size:0.85rem;color:var(--gris);margin-bottom:1.2rem;font-style:italic;">Clique sur un terme, formule la définition dans ta tête, puis vérifie !</p>
+  <div class="lex-grid" id="lex-grid"></div>
+</main>
+</div>
+
+<script>
+// =============================================
+// COULEURS PAR CHAPITRE
+// =============================================
+const chapColors = {
+  '1': '#B5432A',
+  '2': '#6B3FA0',
+  '3': '#2C3E6B',
+  '4': '#1A6B45',
+  '5': '#B07D2A',
+};
+
+// =============================================
+// DONNÉES TIMELINE
+// =============================================
+const events = [
+  // CHAP 1 - 1ère Guerre Mondiale
+  { chap:'1', date:'28 juin 1914', icon:'💥', title:'Assassinat de François-Ferdinand', body:'L\'archiduc François-Ferdinand d\'Autriche est assassiné à Sarajevo par Gavrilo Princip, nationaliste serbe. C\'est l\'événement déclencheur de l\'engrenage vers la guerre.' },
+  { chap:'1', date:'28 juillet 1914', icon:'⚔️', title:'L\'Autriche déclare la guerre à la Serbie', body:'L\'Autriche-Hongrie, estimant la Serbie responsable, lui déclare la guerre. Les alliances européennes s\'activent automatiquement.' },
+  { chap:'1', date:'30 juillet 1914', icon:'🪖', title:'Mobilisation générale russe', body:'La Russie, alliée de la Serbie, annonce la mobilisation générale contre l\'Autriche. L\'engrenage des alliances s\'emballe.' },
+  { chap:'1', date:'1er août 1914', icon:'🎺', title:'L\'Allemagne déclare la guerre à la Russie', body:'L\'Allemagne de Guillaume II, alliée de l\'Autriche, entre en guerre contre la Russie.' },
+  { chap:'1', date:'3 août 1914', icon:'🇫🇷', title:'La France mobilise – l\'Allemagne lui déclare la guerre', body:'La France se mobilise pour soutenir son alliée la Russie. L\'Allemagne lui déclare aussitôt la guerre. Les soldats français pensent que la guerre sera courte.' },
+  { chap:'1', date:'4 août 1914', icon:'🇬🇧', title:'L\'Angleterre entre en guerre', body:'L\'Angleterre, alliée de la France, déclare la guerre à l\'Allemagne. L\'Europe entière est désormais en guerre.', },
+  { chap:'1', date:'1914-1918', icon:'🪖', title:'Conditions des soldats dans les tranchées', body:'Hygiène déplorable, fatigue extrême, faim et soif, aucune protection contre les aléas météorologiques. La guerre de tranchées est une guerre d\'usure terrible.' },
+  { chap:'1', date:'1917', icon:'✊', title:'700 grèves en France (vs 17 en 1914)', body:'La lassitude de guerre se traduit par une explosion des grèves : 700 en 1917 contre seulement 17 en 1914. Les civils et les soldats sont épuisés par le conflit.', correction:'La guerre totale mobilise toute la société : propagande pour maintenir le moral, pénuries alimentaires, rationnement.' },
+  { chap:'1', date:'24-25 oct. 1917', icon:'☭', title:'Lénine organise le coup d\'État', body:'Les bolcheviks de Lénine s\'emparent du pouvoir à Petrograd lors de la Révolution d\'Octobre. C\'est une révolution (renversement soudain et violent d\'un régime par un mouvement populaire).' },
+  { chap:'1', date:'Janvier 1918', icon:'🔴', title:'Le gouvernement communiste devient une dictature', body:'Dès janvier 1918, le gouvernement bolchevique instaure une dictature. La Russie sort de la guerre mais entre dans une guerre civile entre Armée Rouge et Armée Blanche.' },
+  { chap:'1', date:'10 janvier 1920', icon:'🕊️', title:'Naissance de la Société des Nations (SDN)', body:'La SDN est créée pour maintenir la paix dans le monde après la catastrophe de 1914-1918. Elle restera inefficace face aux totalitarismes des années 1930.', },
+  { chap:'1', date:'Décembre 1922', icon:'🚩', title:'Naissance de l\'URSS', body:'La Russie et ses républiques soviétiques forment l\'Union des Républiques Socialistes Soviétiques (URSS). Environ 1 million de Russes blancs s\'exilent.' },
+
+  // CHAP 2 - Totalitarismes
+  { chap:'2', date:'24 octobre 1929', icon:'📉', title:'Jeudi Noir – Krach de Wall Street', body:'La Bourse de New York s\'effondre. C\'est le début de la Grande Dépression (1929-1939), crise économique mondiale qui provoque chômage massif et instabilité politique en Europe.' },
+  { chap:'2', date:'1929', icon:'☭', title:'Staline succède à Lénine', body:'Joseph Staline prend le contrôle de l\'URSS et instaure le totalitarisme stalinien. Il transforme et contrôle toute l\'économie grâce au Premier Plan Quinquennal.' },
+  { chap:'2', date:'Déc. 1917', icon:'🔒', title:'Création de la Tchéka (police politique)', body:'Début de la nationalisation des usines et banques. La Tchéka surveille et réprime toute opposition. Début du totalitarisme soviétique.' },
+  { chap:'2', date:'Janvier 1918', icon:'⚔️', title:'Création de l\'Armée Rouge par Trotski', body:'Trotski organise l\'Armée Rouge pour défendre le régime bolchevique lors de la guerre civile (1917-1922) qui oppose bolcheviques aux opposants.' },
+  { chap:'2', date:'Août 1918', icon:'⛓️', title:'Premier camp de travail pour opposants politiques', body:'Staline contrôle la population en imposant la terreur, la répression contre les Koulaks (paysans aisés) et la déportation des opposants dans les Goulags.' },
+  { chap:'2', date:'1937-1938', icon:'💀', title:'Grande Terreur stalinienne', body:'700 000 personnes déportées dans les Goulags, 800 000 Soviétiques exécutés. À la terreur s\'ajoute la propagande : affiches, culte de la personnalité, organisation de la jeunesse.' },
+  { chap:'2', date:'1920', icon:'🟫', title:'Hitler fonde le NSDAP (parti nazi)', body:'Hitler participe à la fondation du parti nazi (NSDAP). Après un coup d\'État raté en 1923, il se retrouve en prison où il rédige Mein Kampf (Mon Combat), programme politique de son parti.' },
+  { chap:'2', date:'1929', icon:'📉', title:'La crise économique propulse les nazis', body:'La crise de 1929 apporte chômage massif en Allemagne. Plus le pays s\'enfonce dans la crise, plus les résultats du parti nazi augmentent. Les nazis "achètent" les votes avec du pain et du travail.' },
+  { chap:'2', date:'Juillet 1932', icon:'🗳️', title:'Hitler accède démocratiquement au pouvoir', body:'Le NSDAP arrive au pouvoir avec les élections législatives. Hitler s\'impose ensuite avec propagande intense et élimination des opposants. Il lance une politique raciale basée sur le pangermanisme : volonté de réunir tous les peuples germaniques dans un "espace vital".', correction:'Hitler accède démocratiquement au pouvoir en juillet 1932, mais s\'impose ensuite par la violence.' },
+  { chap:'2', date:'Mars 1938', icon:'🗺️', title:'L\'Anschluss – Hitler annexe l\'Autriche', body:'Hitler annexe l\'Autriche (Anschluss). C\'est le début de sa politique d\'expansion territoriale pour récupérer tous les territoires perdus par le Traité de Versailles.' },
+  { chap:'2', date:'29-30 sept. 1938', icon:'🤝', title:'Conférence de Munich', body:'Les démocraties occidentales cèdent aux exigences d\'Hitler sur les Sudètes (Tchécoslovaquie). Politique d\'apaisement qui sera un échec total.' },
+  { chap:'2', date:'23 août 1939', icon:'📜', title:'Pacte Germano-Soviétique', body:'Staline et l\'Allemagne nazie signent un pacte de non-agression. Ce pacte libère Hitler pour attaquer la Pologne sans craindre l\'URSS.', correction:'⚠️ Date exacte : 23 août 1939 (pas le 26). À retenir absolument !' },
+  { chap:'2', date:'1er sept. 1939', icon:'💣', title:'Hitler attaque la Pologne', body:'L\'attaque de la Pologne déclenche la Seconde Guerre Mondiale. Deux jours plus tard, la France et le Royaume-Uni déclarent la guerre à l\'Allemagne.' },
+
+  // CHAP 3 - 2ème Guerre Mondiale
+  { chap:'3', date:'1er sept. 1939', icon:'💥', title:'Début de la 2ème Guerre Mondiale', body:'Les nazis attaquent la Pologne. 2 jours plus tard France et UK déclarent la guerre à l\'Allemagne. C\'est une guerre totale ET une guerre d\'anéantissement.' },
+  { chap:'3', date:'22 juin 1941', icon:'❄️', title:'Opération Barbarossa – Hitler attaque l\'URSS', body:'Hitler rompt le Pacte Germano-Soviétique et attaque l\'URSS (Front de l\'Est). Combat entre l\'Armée Rouge et la Wehrmacht en Europe de l\'Est (Biélorussie, Ukraine, URSS).' },
+  { chap:'3', date:'20 janv. 1942', icon:'💀', title:'Conférence de Wannsee', body:'Les nazis planifient la "Solution Finale" : extermination systématique des Juifs d\'Europe.', correction:'Attention : "Vanesse" dans les notes = Wannsee (W-A-N-N-S-E-E). À apprendre par cœur !' },
+  { chap:'3', date:'Fin nov. 1942', icon:'❄️', title:'Contre-offensive soviétique à Stalingrad', body:'L\'Armée Rouge encercle l\'armée allemande à Stalingrad. Tournant décisif de la guerre sur le Front Est.' },
+  { chap:'3', date:'2 fév. 1943', icon:'🏳️', title:'L\'armée allemande capitule à Stalingrad', body:'95 000 soldats allemands sont faits prisonniers et envoyés dans les Goulags. La défaite de Stalingrad marque le début de la fin pour l\'Allemagne nazie.' },
+  { chap:'3', date:'1939-1945', icon:'✡️', title:'Génocide des Juifs – La Shoah (3 phases)', body:'Phase 1 (1939-1942) : Ghettos en Pologne → 800 000 morts. Phase 2 (1941) : Einsatzgruppen commettent la Shoah par balles en territoire soviétique → 1,3 million de morts. Phase 3 (à partir de 1942) : Solution Finale, camps d\'extermination → 27 millions de victimes au total dont 6 millions de Juifs.', correction:'⚠️ 6 millions de Juifs assassinés (chiffre officiel des historiens). Les 27 millions incluent toutes les victimes civiles soviétiques. "Sheak par balle" dans les notes = Shoah par balles.' },
+  { chap:'3', date:'27 juin 1945', icon:'🕍', title:'Libération des camps par l\'Armée Rouge', body:'Le 27 janvier 1945, l\'Armée Rouge libère le camp d\'Auschwitz-Birkenau. Avant cela, 6 millions de Juifs et 21 000 Tsiganes (dont 19 000 morts dans les camps) avaient été assassinés.' },
+  { chap:'3', date:'Nov.1945–Oct.1946', icon:'⚖️', title:'Procès de Nuremberg', body:'Les grands criminels de guerre nazis sont jugés à Nuremberg. C\'est la première fois dans l\'histoire que des dirigeants d\'État sont jugés pour crimes contre l\'humanité.' },
+  { chap:'3', date:'Mai 1946–Nov.1948', icon:'⚖️', title:'Procès de Tokyo', body:'Les criminels de guerre japonais sont jugés à Tokyo selon le même principe que Nuremberg.' },
+
+  // CHAP 4 - France occupée
+  { chap:'4', date:'Mai-juin 1940', icon:'🏃', title:'L\'Exode – 6 millions de civils fuient', body:'"La dure épreuve" : 6 millions de civils français fuient devant l\'avancée des troupes allemandes. Chaos total sur les routes de France.' },
+  { chap:'4', date:'16 juin 1940', icon:'👴', title:'Pétain devient Président du Conseil', body:'Le maréchal Pétain, héros de Verdun en 1914-18, prend le pouvoir. Il va demander l\'armistice à l\'Allemagne.' },
+  { chap:'4', date:'18 juin 1940', icon:'📻', title:'Appel du 18 juin – Acte fondateur de la Résistance', body:'De Gaulle lance son appel depuis Londres sur la BBC : la Résistance est née. C\'est l\'acte fondateur de la France Libre.' },
+  { chap:'4', date:'22 juin 1940', icon:'📜', title:'L\'Armistice est signé', body:'La France signe l\'armistice avec l\'Allemagne. La France est divisée : zone occupée (nord) et zone libre (sud, contrôlée par Vichy).' },
+  { chap:'4', date:'10 juillet 1940', icon:'👴', title:'Pétain prend les pleins pouvoirs', body:'Le Parlement vote les pleins pouvoirs à Pétain. Les 11-12 juillet 1940, des actes constitutionnels installent un régime autoritaire : c\'est la fin de la République.' },
+  { chap:'4', date:'3 oct. 1940', icon:'✡️', title:'Pétain promulgue le Statut des Juifs', body:'Le régime de Vichy exclut les Juifs de la vie publique sans que les Allemands l\'aient demandé. Vichy est donc antisémite par sa propre initiative.' },
+  { chap:'4', date:'24 oct. 1940', icon:'🤝', title:'Pétain rencontre Hitler à Montoire', body:'La collaboration avec les nazis commence officiellement. Elle se veut d\'abord idéologique (lutte contre les mêmes ennemis) puis devient économique.' },
+  { chap:'4', date:'16 juillet 1942', icon:'🚌', title:'Rafle du Vél d\'Hiv', body:'13 000 Juifs (dont environ 4 000 enfants français) sont parqués dans le Vélodrome d\'Hiver à Paris puis déportés. La police française exécute les ordres nazis.' },
+  { chap:'4', date:'Juin 1942', icon:'👷', title:'Pierre Laval met en place la Relève', body:'Pour 3 travailleurs français envoyés en Allemagne, 1 prisonnier de guerre est libéré. La collaboration est aussi économique.' },
+  { chap:'4', date:'30 janv. 1943', icon:'🔫', title:'Création de la Milice (Joseph Darnand)', body:'La Milice française traque les résistants et les Juifs pour le compte des nazis. La collaboration avec les nazis s\'intensifie.' },
+  { chap:'4', date:'16 fév. 1943', icon:'🏭', title:'Service du Travail Obligatoire (STO)', body:'Le STO est imposé par loi : 600 000 Français seront concernés. Cette mesure provoque un afflux vers la Résistance : les jeunes refusant le STO rejoignent les maquis.' },
+  { chap:'4', date:'1er mars 1943', icon:'✊', title:'La Résistance dénonce le STO', body:'Le mouvement de résistance dénonce le STO avec les journaux clandestins. Les hommes concernés rejoignent les maquis (jeunes fuyant le STO).' },
+  { chap:'4', date:'15 août 1944', icon:'🚢', title:'Débarquement en Provence', body:'Les Forces Françaises Libres (FFL) de De Gaulle, composées à 60% de soldats étrangers, participent à la libération du sud de la France.' },
+  { chap:'4', date:'25 août 1944', icon:'🎉', title:'Paris est libéré grâce aux résistants', body:'La capitale est libérée par les résistants et les FFL. La France retrouve sa liberté après 4 ans d\'occupation.' },
+
+  // CHAP 5/6 - Guerre Froide et Décolonisation
+  { chap:'5', date:'26 juin 1945', icon:'🌐', title:'Naissance de l\'ONU (51 États fondateurs)', body:'L\'Organisation des Nations Unies est créée à l\'initiative des USA, UK et URSS. Signée par 51 États. Objectifs : maintien de la paix, droits de l\'Homme, droit international, développement économique et social.' },
+  { chap:'5', date:'5 mars 1946', icon:'🗣️', title:'Discours de Churchill – Rideau de Fer', body:'L\'ex-Premier Ministre britannique Winston Churchill prononce son discours sur le "Rideau de Fer" séparant l\'Europe libre de l\'Europe soviétique. Début symbolique de la Guerre Froide.' },
+  { chap:'5', date:'12 mars 1947', icon:'🇺🇸', title:'Doctrine Truman', body:'Le président américain Truman expose sa doctrine : les USA s\'engagent à soutenir tous les peuples qui résistent à la pression soviétique. Début officiel de la Guerre Froide (1947-1991).' },
+  { chap:'5', date:'Juin 1947', icon:'💵', title:'Plan Marshall adopté', body:'Les USA proposent une aide économique massive à l\'Europe occidentale pour la reconstruire et éviter qu\'elle ne bascule dans le communisme.' },
+  { chap:'5', date:'Sept. 1947', icon:'🇷🇺', title:'Doctrine Jdanov – réponse soviétique', body:'L\'URSS répond à la doctrine Truman par la doctrine Jdanov : le monde est divisé en deux camps, le camp impérialiste (USA) et le camp anti-impérialiste (URSS).' },
+  { chap:'5', date:'1947-1962', icon:'🌍', title:'Décolonisation – Les colonies deviennent indépendantes', body:'Après 1945, contexte favorable à la décolonisation : l\'ONU proclame le droit des peuples à disposer d\'eux-mêmes (autodétermination). Première étape : Indépendance des Indes britanniques en 1947.' },
+  { chap:'5', date:'1955', icon:'🌏', title:'Conférence de Bandung – Naissance du Tiers-Monde', body:'La Conférence de Bandung marque l\'arrivée du Tiers-Monde sur la scène internationale. Naissance du Mouvement des Non-Alignés, refusant de choisir entre USA et URSS.', correction:'⚠️ "Banoeg" dans les notes = Bandung (B-A-N-D-U-N-G). À apprendre par cœur !' },
+  { chap:'5', date:'1957', icon:'🇪🇺', title:'Naissance de la CEE', body:'La Communauté Économique Européenne est créée. En 1992, la CEE devient l\'Union Européenne (UE).' },
+  { chap:'5', date:'Août 1961', icon:'🧱', title:'Construction du Mur de Berlin', body:'L\'URSS fait construire le Mur de Berlin pour empêcher les Allemands de l\'Est de fuir vers l\'Ouest. Symbole de la Guerre Froide.' },
+  { chap:'5', date:'1962', icon:'🇩🇿', title:'Indépendance de l\'Algérie', body:'Des élections sont organisées pour élire un nouveau dirigeant de l\'Algérie. Le FNL remporte les élections avec 80%. La plupart des pays issus de la décolonisation font face à des dictatures et des problèmes d\'unité nationale.' },
+  { chap:'5', date:'Oct. 1962', icon:'☢️', title:'Crise de Cuba', body:'Crise nucléaire entre USA et URSS : les Soviétiques ont installé des missiles à Cuba, à 90 km des USA. Moment le plus dangereux de la Guerre Froide. La crise se résout diplomatiquement.' },
+  { chap:'5', date:'26 juin 1963', icon:'🗽', title:'Kennedy : "Ich bin ein Berliner"', body:'Le président Kennedy prononce son discours célèbre à Berlin pour défendre la liberté face au communisme. Il défend le libéralisme américain face au totalitarisme soviétique.' },
+  { chap:'5', date:'1991', icon:'🏳️', title:'Fin de la Guerre Froide – Dissolution de l\'URSS', body:'L\'URSS se dissout en décembre 1991. La Guerre Froide prend fin après 44 ans. Les États-Unis restent la seule superpuissance mondiale.', correction:'⚠️ La Guerre Froide finit en 1991 (pas 1994). Date clé !' },
+];
+
+// =============================================
+// DONNÉES QUIZ
+// =============================================
+const questions = [
+  // CHAP 1
+  { chap:'1', text:'Quel événement déclenche la Première Guerre Mondiale le <strong>28 juin 1914</strong> ?', options:['La mobilisation générale de la France','L\'assassinat de François-Ferdinand à Sarajevo','La déclaration de guerre de l\'Allemagne à la Russie','La signature du traité d\'alliance franco-russe'], correct:1, exp:'L\'archiduc François-Ferdinand d\'Autriche est assassiné à Sarajevo par un nationaliste serbe. Cet événement déclenche l\'engrenage des alliances qui mène à la guerre mondiale en quelques semaines.' },
+  { chap:'1', text:'Dans quel ordre se déroule l\'engrenage de l\'été 1914 ?', options:['Russie mobilise → Allemagne-Russie → France mobilise → Angleterre entre','Allemagne attaque → France mobilise → Russie mobilise → Angleterre entre','Sarajevo (28/6) → Autriche-Serbie (28/7) → Russie mobilise (30/7) → Allemagne-Russie (1/8) → France (3/8) → Angleterre (4/8)','France mobilise → Russie mobilise → Allemagne attaque → Angleterre entre'], correct:2, exp:'L\'engrenage suit exactement cet ordre : assassinat de Sarajevo le 28 juin, puis en quelques semaines toutes les alliances s\'activent. Les soldats français pensaient que la guerre serait courte.' },
+  { chap:'1', text:'Qu\'est-ce que la <strong>guerre totale</strong> ?', options:['Une guerre uniquement entre armées professionnelles','Une mobilisation sociale et industrielle pour répondre aux besoins militaires : toute la société est impliquée','Une guerre avec des armes atomiques','Une guerre qui dure plus de 4 ans'], correct:1, exp:'La guerre totale mobilise toute la société : l\'industrie produit des armes, les femmes remplacent les hommes dans les usines, les civils subissent les bombardements et les pénuries alimentaires. Ce n\'est plus seulement une guerre de soldats.' },
+  { chap:'1', text:'Quand Lénine organise-t-il son coup d\'État en Russie ?', options:['Juillet 1917','24-25 octobre 1917','Janvier 1918','Décembre 1922'], correct:1, exp:'La Révolution d\'Octobre : les bolcheviks de Lénine s\'emparent du pouvoir le 24-25 octobre 1917 (calendrier russe). Dès janvier 1918, le gouvernement communiste devient une dictature.' },
+  { chap:'1', text:'Qu\'est-ce que la <strong>Société des Nations</strong> créée le 10 janvier 1920 ?', options:['Une alliance militaire entre la France et le Royaume-Uni','Une organisation internationale créée pour maintenir la paix dans le monde','Le gouvernement mondial de l\'URSS','Une organisation économique européenne'], correct:1, exp:'La SDN est créée après la catastrophe de 1914-1918 pour éviter de nouvelles guerres. Elle sera inefficace face aux totalitarismes des années 1930 (Allemagne nazie, Italie fasciste, Japon impérial).' },
+
+  // CHAP 2
+  { chap:'2', text:'Que se passe-t-il le <strong>24 octobre 1929</strong> ?', options:['Hitler accède au pouvoir en Allemagne','Staline lance le premier plan quinquennal','Krach boursier à Wall Street – début de la Grande Dépression (1929-1939)','Création de la police politique soviétique (Tchéka)'], correct:2, exp:'Le "Jeudi Noir" : la Bourse de New York s\'effondre. Cette crise économique mondiale provoque chômage massif et instabilité politique en Europe, favorisant la montée des totalitarismes.' },
+  { chap:'2', text:'Quels sont les trois objectifs du Plan Quinquennal de Staline ?', options:['Militarisation, propagande, culte de la personnalité','Moderniser et industrialiser, collectivisation des terres, disparition de la propriété privée','Réforme agricole, liberté d\'expression, élections libres','Commerce international, alliance avec l\'Occident, démocratie'], correct:1, exp:'Le Plan Quinquennal transforme radicalement l\'URSS : en 1937, 93% des terres cultivées sont collectivisées (contre 4% en 1928). L\'industrie se développe massivement mais les libertés individuelles disparaissent.' },
+  { chap:'2', text:'Comment Staline contrôle-t-il la population soviétique ?', options:['Par des élections libres et la démocratie','En imposant la terreur, réprimer les Koulaks, déporter les opposants dans les Goulags, et avec la propagande','Par la richesse économique et l\'amélioration du niveau de vie','Par l\'alliance avec les démocraties occidentales'], correct:1, exp:'La Grande Terreur (1937-1938) : 700 000 déportés dans les Goulags, 800 000 exécutés. La terreur est complétée par la propagande : affiches, culte de la personnalité de Staline, organisation de la jeunesse.' },
+  { chap:'2', text:'Comment Hitler arrive-t-il au pouvoir ?', options:['Par un coup d\'État militaire en 1933','Démocratiquement aux élections de juillet 1932, puis il s\'impose par la violence et la propagande','Il est nommé par le Kaiser allemand','Par une révolution populaire spontanée'], correct:1, exp:'Hitler accède démocratiquement au pouvoir lors des élections de 1932. Les nazis ont obtenu les votes en promettant du pain et du travail en pleine crise économique. Il s\'impose ensuite par la propagande intense et l\'élimination des opposants.' },
+  { chap:'2', text:'Quelle est la date EXACTE du Pacte Germano-Soviétique ?', options:['26 août 1939','1er septembre 1939','23 août 1939','29 août 1939'], correct:2, exp:'⚠️ Date à corriger dans les notes : le Pacte Germano-Soviétique est signé le 23 août 1939 (pas le 26). Ce pacte de non-agression entre Staline et Hitler libère Hitler pour attaquer la Pologne sans craindre l\'URSS.' },
+
+  // CHAP 3
+  { chap:'3', text:'Qu\'est-ce que l\'<strong>Opération Barbarossa</strong> ?', options:['Le débarquement allié en Normandie','L\'attaque d\'Hitler contre l\'URSS le 22 juin 1941, rompant le Pacte Germano-Soviétique','La capitulation allemande de Stalingrad','L\'annexion de l\'Autriche par Hitler'], correct:1, exp:'Le 22 juin 1941, Hitler trahit le Pacte Germano-Soviétique et attaque l\'URSS. Le Front de l\'Est (Bielorussie, Ukraine, URSS) devient le théâtre de combats d\'une violence extrême entre l\'Armée Rouge et la Wehrmacht.' },
+  { chap:'3', text:'Qu\'est-ce que la <strong>Conférence de Wannsee</strong> (20 janvier 1942) ?', options:['Une conférence de paix entre Alliés','La planification nazie de la "Solution Finale" : extermination systématique des Juifs d\'Europe','Une réunion militaire pour planifier l\'attaque de l\'URSS','La capitulation de l\'armée allemande à Stalingrad'], correct:1, exp:'⚠️ "Vanesse" dans les notes = Wannsee. Le 20 janvier 1942, les dirigeants nazis planifient l\'extermination systématique et programmée de tous les Juifs d\'Europe : c\'est la "Solution Finale".' },
+  { chap:'3', text:'Quelles sont les 3 phases du génocide des Juifs ?', options:['Propagande → Discrimination → Déportation','Ghettos (1939-42) → Shoah par balles (1941) → Solution Finale/camps d\'extermination (à partir de 1942)','Arrestation → Jugement → Exécution','Exil forcé → Travail forcé → Extermination'], correct:1, exp:'Phase 1 : ghettos en Pologne (800 000 morts). Phase 2 : Einsatzgruppen commettent la Shoah par balles en territoire soviétique (1,3 million de morts). Phase 3 : Solution Finale, camps d\'extermination (6 millions de Juifs assassinés au total).' },
+  { chap:'3', text:'Quel est le nombre EXACT de Juifs assassinés pendant la Shoah ?', options:['27 millions','1,3 million','6 millions','3 millions'], correct:2, exp:'⚠️ À corriger : 6 millions de Juifs ont été assassinés pendant la Shoah. Les 27 millions mentionnés dans les notes correspondent aux victimes civiles soviétiques au total (pas seulement les Juifs).' },
+  { chap:'3', text:'Que sont les <strong>Procès de Nuremberg</strong> (novembre 1945 – octobre 1946) ?', options:['Des procès contre les résistants français','Les premiers procès dans l\'histoire où des dirigeants d\'État sont jugés pour crimes contre l\'humanité','Des procès contre les collaborateurs français','Des procès militaires pour désertion'], correct:1, exp:'Les Procès de Nuremberg jugent les grands criminels de guerre nazis. C\'est une première historique : des dirigeants d\'État sont jugés pour crimes contre l\'humanité. Les mêmes principes seront appliqués au Procès de Tokyo (mai 1946 – novembre 1948) contre les criminels de guerre japonais.' },
+
+  // CHAP 4
+  { chap:'4', text:'Qu\'est-ce que l\'<strong>Appel du 18 juin 1940</strong> ?', options:['L\'armistice signé par Pétain avec l\'Allemagne','L\'acte fondateur de la Résistance : De Gaulle appelle depuis Londres à continuer le combat','La capitulation de la France face à l\'Allemagne','La création de la Milice française'], correct:1, exp:'Le 18 juin 1940, depuis Londres sur la BBC, De Gaulle lance son appel : "La France a perdu une bataille, mais pas la guerre !". C\'est l\'acte fondateur de la Résistance et de la France Libre.' },
+  { chap:'4', text:'Que se passe-t-il le <strong>16 juillet 1942</strong> à Paris ?', options:['La libération de Paris par les résistants','La Rafle du Vél d\'Hiv : 13 000 Juifs dont 4 000 enfants français parqués puis déportés','La création du Service du Travail Obligatoire','L\'armistice entre la France et l\'Allemagne'], correct:1, exp:'La Rafle du Vél d\'Hiv est exécutée par la police française sur ordre des nazis. 13 000 Juifs dont environ 4 000 enfants sont parqués dans le Vélodrome d\'Hiver puis déportés vers les camps d\'extermination.' },
+  { chap:'4', text:'Qu\'est-ce que le <strong>Service du Travail Obligatoire (STO)</strong> ?', options:['Un service militaire créé par De Gaulle pour les FFL','Un service imposé par loi le 16 février 1943 : 600 000 Français envoyés travailler en Allemagne','Un service de renseignement de la Résistance','Un programme de reconstruction de la France après guerre'], correct:1, exp:'Le STO est imposé par Vichy et les nazis le 16 février 1943. 600 000 Français seront concernés. Cette mesure provoque un afflux vers la Résistance : les jeunes refusant le STO rejoignent les maquis.' },
+  { chap:'4', text:'Quelles sont les actions de la Résistance intérieure ?', options:['Combat militaire frontal contre l\'armée allemande','Contre-propagande, incitation à rejoindre la Résistance, sabotages (voies ferrées), coordination avec la France Libre','Collaboration économique avec les nazis','Aide aux prisonniers de guerre allemands'], correct:1, exp:'La Résistance intérieure pratique : contre-propagande par journaux clandestins, incitation à rejoindre la lutte, sabotages (ex: voies ferrées), coordination avec la France Libre de De Gaulle. Les résistants sont traqués par la Gestapo.' },
+  { chap:'4', text:'Quand Paris est-il libéré ?', options:['6 juin 1944 (D-Day)','15 août 1944','25 août 1944','8 mai 1945'], correct:2, exp:'Paris est libéré le 25 août 1944 grâce aux résistants et aux Forces Françaises Libres. Le débarquement en Provence avait eu lieu le 15 août 1944.' },
+
+  // CHAP 5
+  { chap:'5', text:'Quels sont les 4 objectifs principaux de l\'<strong>ONU</strong> créée le 26 juin 1945 ?', options:['Commerce, industrie, agriculture, tourisme','Maintien de la paix, droits de l\'Homme, droit international, développement économique et social','Militarisation, propagande, expansion territoriale, domination économique','Colonisation, exploitation des ressources, contrôle militaire, imposition culturelle'], correct:1, exp:'L\'ONU est fondée par 51 États à l\'initiative des USA, UK et URSS. Ses 4 objectifs : maintien de la paix mondiale, respect des droits de l\'Homme, respect du droit international, développement économique et social.' },
+  { chap:'5', text:'Qu\'est-ce que la <strong>Doctrine Truman</strong> (12 mars 1947) ?', options:['Un plan d\'aide économique américain à l\'Europe','L\'engagement des USA à soutenir tous les peuples résistant à la pression soviétique : début officiel de la Guerre Froide','Un traité militaire entre USA et URSS','Un plan de décolonisation proposé par les USA'], correct:1, exp:'La Doctrine Truman divise le monde en deux camps : le camp libre (USA) et le camp totalitaire (URSS). L\'URSS répond par la Doctrine Jdanov en septembre 1947. C\'est le début officiel de la Guerre Froide (1947-1991).' },
+  { chap:'5', text:'Qu\'est-ce que la <strong>Conférence de Bandung</strong> (1955) ?', options:['Une conférence militaire entre USA et URSS','La conférence qui marque l\'arrivée du Tiers-Monde et la naissance du Mouvement des Non-Alignés','Une conférence économique européenne','Un sommet pour la décolonisation organisé par l\'ONU'], correct:1, exp:'⚠️ "Banoeg" dans les notes = Bandung. Cette conférence marque l\'arrivée du Tiers-Monde sur la scène internationale. Naît le Mouvement des Non-Alignés : des pays refusant de choisir entre USA et URSS.' },
+  { chap:'5', text:'Quand se termine la Guerre Froide et pourquoi ?', options:['En 1989 avec la chute du Mur de Berlin','En 1994 avec la signature d\'un traité de paix','En 1991 avec la dissolution de l\'URSS','En 1992 avec la création de l\'Union Européenne'], correct:2, exp:'⚠️ La Guerre Froide se termine en 1991 (pas 1994). L\'URSS se dissout en décembre 1991. Les USA restent la seule superpuissance mondiale. La chute du Mur de Berlin en 1989 en est le symbole, mais la fin officielle est 1991.' },
+  { chap:'5', text:'Qu\'est-ce que l\'<strong>autodétermination</strong> ?', options:['Le droit d\'un État à posséder une armée','Le processus par lequel un peuple décide par lui-même de son avenir politique','Le droit des colonies à demander l\'aide militaire de l\'ONU','La capacité d\'un gouvernement à s\'auto-financer'], correct:1, exp:'L\'autodétermination, proclamée par l\'ONU, est le droit des peuples à disposer d\'eux-mêmes. C\'est le principe qui légitime la décolonisation après 1945. La plupart des colonies deviennent indépendantes entre 1947 et 1962.' },
+];
+
+// =============================================
+// LEXIQUE HISTOIRE
+// =============================================
+const lexiqueHist = [
+  { term:'Guerre totale', color:'#B5432A', def:'Mobilisation sociale et industrielle de l\'ensemble d\'une nation pour répondre aux besoins militaires. Toute la société (civils, industrie, femmes) est impliquée dans l\'effort de guerre.' },
+  { term:'Génocide', color:'#2C3E6B', def:'Extermination programmée et systématique de tout un peuple pour des raisons politiques, ethniques ou religieuses. Ex : la Shoah (6 millions de Juifs assassinés par les nazis).' },
+  { term:'Violence de masse', color:'#2C3E6B', def:'Violence pratiquée à grande échelle sur la population militaire et civile. Ex : la Shoah par balles (Einsatzgruppen), les bombardements de villes.' },
+  { term:'Totalitarisme', color:'#6B3FA0', def:'Régime politique qui contrôle tous les aspects de la vie des citoyens : politique, économie, culture, vie privée. Ex : stalinisme en URSS, nazisme en Allemagne.' },
+  { term:'Propagande', color:'#6B3FA0', def:'Ensemble de techniques visant à influencer l\'opinion publique pour soutenir un régime ou une cause. Utilisée par tous les régimes totalitaires (affiches, discours, contrôle des médias).' },
+  { term:'Déportation', color:'#2C3E6B', def:'Déplacement forcé d\'une population vers un autre lieu (camp, territoire). Les Juifs et opposants politiques ont été déportés dans les camps nazis et soviétiques.' },
+  { term:'Pénurie', color:'#B5432A', def:'Manque d\'un ou plusieurs produits essentiels. Les guerres mondiales ont provoqué de graves pénuries alimentaires pour les civils.' },
+  { term:'Rationnement', color:'#B5432A', def:'Fait de limiter les quantités de produits distribués à chaque personne. Pratiqué en temps de guerre pour gérer les pénuries.' },
+  { term:'Réquisitionné', color:'#B5432A', def:'Action de prendre de force des vivres ou des biens à la population pour les besoins militaires.' },
+  { term:'Révolution', color:'#6B3FA0', def:'Renversement soudain et violent d\'un régime politique ou d\'un gouvernement par un mouvement populaire. Ex : la Révolution bolchevique d\'octobre 1917.' },
+  { term:'Pangermanisme', color:'#6B3FA0', def:'Idéologie nazie visant à réunir tous les peuples germaniques dans un État unique. Hitler appelait ce territoire l\'"espace vital" (Lebensraum).' },
+  { term:'Collaboration', color:'#1A6B45', def:'Politique du régime de Vichy de coopération avec l\'Allemagne nazie occupante. La collaboration était à la fois idéologique (mêmes ennemis) et économique (STO, livraison de Juifs).' },
+  { term:'Résistance', color:'#1A6B45', def:'Ensemble des mouvements qui luttaient contre l\'occupation nazie et le régime de Vichy : contre-propagande, sabotages, maquis. Coordonnée avec la France Libre de De Gaulle à Londres.' },
+  { term:'Maquis', color:'#1A6B45', def:'Groupes armés de résistants, souvent formés par des jeunes refusant le STO (Service du Travail Obligatoire). Ils pratiquaient notamment le sabotage des voies ferrées.' },
+  { term:'Décolonisation', color:'#B07D2A', def:'Processus par lequel les colonies obtiennent leur indépendance des puissances coloniales. Favorisée après 1945 par l\'ONU et le principe d\'autodétermination. La plupart des colonies deviennent indépendantes entre 1947 et 1962.' },
+  { term:'Autodétermination', color:'#B07D2A', def:'Droit des peuples à décider par eux-mêmes de leur avenir politique. Principe proclamé par l\'ONU qui légitime la décolonisation.' },
+  { term:'Guerre Froide', color:'#3A7CA5', def:'Période de tension et d\'affrontement indirect entre les USA et l\'URSS (1947-1991). Pas de guerre directe entre les deux superpuissances mais des conflits indirects (Corée, Vietnam, Cuba).' },
+  { term:'Tiers-Monde', color:'#3A7CA5', def:'Ensemble des pays ni dans le bloc occidental (USA) ni dans le bloc soviétique (URSS). Né avec la Conférence de Bandung en 1955. Ces pays revendiquent leur non-alignement.' },
+];
+
+// =============================================
+// STATE
+// =============================================
+let quizScore = 0, quizAnswered = 0;
+let quizFilteredQ = [], quizAnsweredIds = new Set();
+let currentQuizFilter = 'all';
+let currentChapFilter = 'all';
+
+// =============================================
+// TABS
+// =============================================
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'lexique') renderLexique();
+  if (tab === 'quiz') renderQuiz();
+}
+
+// =============================================
+// TIMELINE
+// =============================================
+function buildTimeline(filter) {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = '';
+  events.forEach((ev, i) => {
+    const col = chapColors[ev.chap] || '#888';
+    const item = document.createElement('div');
+    item.className = 'tl-item' + (filter !== 'all' && ev.chap !== filter ? ' hidden' : '');
+    item.innerHTML = `
+      <div class="tl-dot" style="color:${col};background:${col}"></div>
+      <div class="tl-card" style="color:${col}">
+        <div class="tl-header">
+          <span class="tl-icon">${ev.icon}</span>
+          <div>
+            <div class="tl-date" style="color:${col}">${ev.date}</div>
+            <div class="tl-title">${ev.title}</div>
+          </div>
+        </div>
+        <div class="tl-body" id="tlbody-${i}">
+          <span class="tl-chap-tag" style="background:${col}">Chap. ${ev.chap}</span>
+          ${ev.body}
+          ${ev.correction ? `<div class="correction">⚠️ ${ev.correction}</div>` : ''}
+        </div>
+      </div>`;
+    item.onclick = () => {
+      const body = document.getElementById('tlbody-' + i);
+      body.classList.toggle('open');
+    };
+    tl.appendChild(item);
+  });
+}
+
+function filterChap(chap, btn) {
+  currentChapFilter = chap;
+  document.querySelectorAll('.chap-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildTimeline(chap);
+}
+
+// =============================================
+// QUIZ
+// =============================================
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function updateScore() {
+  document.getElementById('scoreBadge').textContent = `Score : ${quizScore} / ${quizAnswered}`;
+}
+
+function setQuizFilter(filter, btn) {
+  currentQuizFilter = filter;
+  document.querySelectorAll('.qf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  quizScore = 0; quizAnswered = 0; quizAnsweredIds = new Set();
+  updateScore();
+  renderQuiz();
+}
+
+function renderQuiz() {
+  quizFilteredQ = currentQuizFilter === 'all'
+    ? shuffle(questions)
+    : shuffle(questions.filter(q => q.chap === currentQuizFilter));
+
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+
+  const pLabel = document.getElementById('progLabel');
+  const pBar = document.getElementById('progBar');
+  pLabel.textContent = `0 / ${quizFilteredQ.length} questions`;
+  pBar.style.width = '0%';
+
+  quizFilteredQ.forEach((q, i) => container.appendChild(buildQCard(q, i)));
+}
+
+function buildQCard(q, i) {
+  const col = chapColors[q.chap] || '#888';
+  const card = document.createElement('div');
+  card.className = 'q-card'; card.id = `qcard-${i}`;
+
+  const meta = document.createElement('div'); meta.className = 'q-meta';
+  meta.innerHTML = `<span class="q-chap-dot" style="background:${col}"></span>Chapitre ${q.chap} · Q${i+1}`;
+  card.appendChild(meta);
+
+  const text = document.createElement('div'); text.className = 'q-text'; text.innerHTML = q.text;
+  card.appendChild(text);
+
+  const opts = document.createElement('div'); opts.className = 'options';
+  const feedback = document.createElement('div'); feedback.className = 'feedback';
+
+  q.options.forEach((opt, oi) => {
+    const btn = document.createElement('button'); btn.className = 'opt-btn'; btn.textContent = opt;
+    btn.onclick = () => handleAnswer(q, i, oi, opts, card, feedback);
+    opts.appendChild(btn);
+  });
+
+  card.appendChild(opts); card.appendChild(feedback);
+  return card;
+}
+
+function handleAnswer(q, i, chosen, opts, card, feedback) {
+  if (quizAnsweredIds.has(i)) return;
+  quizAnsweredIds.add(i); quizAnswered++;
+  opts.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  const ok = chosen === q.correct;
+  if (ok) quizScore++;
+  opts.querySelectorAll('.opt-btn')[chosen].classList.add(ok ? 'sel-correct' : 'sel-wrong');
+  if (!ok) opts.querySelectorAll('.opt-btn')[q.correct].classList.add('reveal');
+  card.classList.add(ok ? 'correct' : 'incorrect');
+  feedback.className = 'feedback ' + (ok ? 'correct' : 'incorrect');
+  feedback.innerHTML = (ok ? '✅ <strong>Bravo !</strong> ' : '❌ <strong>Pas tout à fait.</strong> ') + q.exp;
+  updateScore();
+  const total = quizFilteredQ.length;
+  document.getElementById('progBar').style.width = (quizAnsweredIds.size / total * 100) + '%';
+  document.getElementById('progLabel').textContent = `${quizAnsweredIds.size} / ${total} questions`;
+  setTimeout(() => feedback.scrollIntoView({ behavior:'smooth', block:'nearest' }), 100);
+}
+
+// =============================================
+// LEXIQUE
+// =============================================
+function renderLexique() {
+  const grid = document.getElementById('lex-grid');
+  if (grid.children.length > 0) return;
+  lexiqueHist.forEach((item, i) => {
+    const card = document.createElement('div'); card.className = 'lex-card';
+    const term = document.createElement('div'); term.className = 'lex-term';
+    term.style.background = item.color;
+    term.innerHTML = `${item.term} <span class="lex-toggle" id="lt${i}">+</span>`;
+    const def = document.createElement('div'); def.className = 'lex-def'; def.id = `ld${i}`; def.textContent = item.def;
+    term.onclick = () => {
+      document.getElementById(`ld${i}`).classList.toggle('open');
+      const t = document.getElementById(`lt${i}`);
+      t.classList.toggle('open');
+      t.textContent = t.classList.contains('open') ? '×' : '+';
+    };
+    card.appendChild(term); card.appendChild(def); grid.appendChild(card);
+  });
+}
+
+// =============================================
+// INIT
+// =============================================
+buildTimeline('all');
+renderQuiz();
+</script>
+</body>
+</html>
